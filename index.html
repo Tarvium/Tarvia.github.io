@@ -110,6 +110,7 @@
         <a href="#economy" class="hover:text-white transition-colors" data-i18n="nav_economy">Экономика и TSD</a>
         <a href="#citizenship" class="hover:text-white transition-colors" data-i18n="nav_citizenship">Гражданство</a>
         <a href="#holidays" class="hover:text-white transition-colors" data-i18n="nav_holidays">Традиции</a>
+        <a href="laws.html" class="text-amber-300 hover:text-amber-200 transition-colors" data-i18n="nav_laws">Законы и указы</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -138,6 +139,7 @@
       <a href="#economy" class="block py-1.5 hover:text-amber-300" data-i18n="nav_economy">Экономика и TSD</a>
       <a href="#citizenship" class="block py-1.5 hover:text-amber-300" data-i18n="nav_citizenship">Гражданство</a>
       <a href="#holidays" class="block py-1.5 hover:text-amber-300" data-i18n="nav_holidays">Традиции</a>
+      <a href="laws.html" class="block py-1.5 text-amber-300 hover:text-amber-200" data-i18n="nav_laws">Законы и указы</a>
     </div>
   </header>
 
@@ -670,6 +672,7 @@
         nav_economy: 'Экономика и TSD',
         nav_citizenship: 'Гражданство',
         nav_holidays: 'Традиции',
+        nav_laws: 'Законы и указы',
         badge_public: '[ОБНАРОДОВАНО]',
         hero_founded: 'Основано 3 марта 2026 года',
         hero_title_prefix: 'Суверенное Королевство',
@@ -830,6 +833,7 @@
         nav_economy: 'Kinh tế & TSD',
         nav_citizenship: 'Quốc tịch',
         nav_holidays: 'Truyền thống',
+        nav_laws: 'Luật & Sắc lệnh',
         badge_public: '[CÔNG BỐ CÔNG KHAI]',
         hero_founded: 'Thành lập ngày 3 tháng 3 năm 2026',
         hero_title_prefix: 'Vương quốc Chủ quyền',
@@ -1067,6 +1071,9 @@
       });
 
       try { localStorage.setItem('tarvia_lang', lang); } catch (e) {}
+      document.querySelectorAll('a[href^="laws.html"]').forEach(a => {
+        a.href = lang === 'vi' ? 'laws.html?lang=vi' : 'laws.html';
+      });
       updateCalc();
     }
 

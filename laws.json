@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "updated_at": "2026-12-02",
+    "classification": "[ОБНАРОДОВАНО]"
+  },
+  "constitution": [
+    {
+      "id": "const-ch1",
+      "code_ru": "Глава I",
+      "code_vi": "Chương I",
+      "title_ru": "Основы строя, территория, языки и символика",
+      "title_vi": "Nền tảng chế độ, lãnh thổ, ngôn ngữ và biểu tượng",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Суверенитет и форма правления",
+          "num_vi": "Điều 1. Chủ quyền và thể chế nhà nước",
+          "text_ru": "Суверенное Королевство Тарвия — реальное суверенное экстерриториальное государство с формой правления «Абсолютная монархия». Единственным источником законодательной, исполнительной и судебной власти является Его Величество Король.",
+          "text_vi": "Vương quốc Có chủ quyền Tarvia là quốc gia phi lãnh thổ có chủ quyền thực sự theo thể chế Quân chủ chuyên chế. Nguồn quyền lực lập pháp, hành pháp và tư pháp duy nhất là Đức Vua."
+        },
+        {
+          "num_ru": "Статья 2. Территория Королевства",
+          "num_vi": "Điều 2. Lãnh thổ Vương quốc",
+          "text_ru": "Территорией Тарвии признаётся любая физическая или цифровая (виртуальная) собственность, законно принадлежащая Монарху, а также места расположения официальных представительств Короны.",
+          "text_vi": "Lãnh thổ Tarvia bao gồm mọi tài sản vật lý hoặc kỹ thuật số thuộc sở hữu hợp pháp của Quốc vương, cũng như các cơ quan đại diện chính thức của Hoàng gia."
+        },
+        {
+          "num_ru": "Статья 3. Государственные языки и календарь",
+          "num_vi": "Điều 3. Ngôn ngữ quốc gia và lịch pháp",
+          "text_ru": "Официальным государственным языком делопроизводства признаётся русский язык. Вьетнамский язык наделён статусом признанного регионального языка Королевства. Официальное летоисчисление — Григорианский календарь.",
+          "text_vi": "Ngôn ngữ hành chính chính thức là tiếng Nga. Tiếng Việt được công nhận là ngôn ngữ khu vực chính thức của Vương quốc. Lịch chính thức là Dương lịch."
+        },
+        {
+          "num_ru": "Статья 4. Государственный девиз",
+          "num_vi": "Điều 4. Quốc hiệu tiêu ngữ",
+          "text_ru": "Официальный государственный девиз Королевства Тарвия: «КОРОНЕ — ВЕРНОСТЬ, НАРОДУ — ПРОЦВЕТАНИЕ».",
+          "text_vi": "Tiêu ngữ chính thức của Vương quốc Tarvia là: «TRUNG THÀNH VỚI HOÀNG GIA — THỊNH VƯỢNG CHO NHÂN DÂN»."
+        },
+        {
+          "num_ru": "Статья 5. Государственный флаг",
+          "num_vi": "Điều 5. Quốc kỳ",
+          "text_ru": "Прямоугольное полотнище из трёх равновеликих горизонтальных полос: Белый (сверху), Жёлтый (в центре), Красный (снизу). В центре — тёмно-синий круг с золотой каймой, золотым Солнцем и созвездием «Млечный путь» из двенадцати восьмиконечных золотых звёзд. В малых декоративных элементах допускается базовый триколор без медальона.",
+          "text_vi": "Quốc kỳ hình chữ nhật gồm ba dải ngang bằng nhau từ trên xuống dưới: Trắng, Vàng, Đỏ. Ở giữa là vòng tròn xanh đậm viền vàng chứa Mặt trời vàng và chòm sao Ngân Hà gồm 12 ngôi sao tám cánh."
+        },
+        {
+          "num_ru": "Статья 6. Государственный герб",
+          "num_vi": "Điều 6. Quốc huy",
+          "text_ru": "Золотая корона над геральдической тёмно-синей совой с расправленными крыльями, обрамлённой стилизованными золотыми оливковой и дубовой ветвями, с лентой государственного девиза в основании.",
+          "text_vi": "Vương miện vàng phía trên chim cú xanh đậm giang cánh, được bao quanh bởi cành ô-liu và cành sồi vàng cùng dải băng tiêu ngữ quốc gia ở phía dưới."
+        }
+      ]
+    },
+    {
+      "id": "const-ch2",
+      "code_ru": "Глава II",
+      "code_vi": "Chương II",
+      "title_ru": "Правящая Династия, титулы и престолонаследие",
+      "title_vi": "Hoàng tộc cầm quyền, tước hiệu và kế vị",
+      "articles": [
+        {
+          "num_ru": "Статьи 7–8. Титулы Монарха и Королевской Семьи",
+          "num_vi": "Điều 7–8. Tước hiệu Quốc vương và Hoàng gia",
+          "text_ru": "Глава государства — Его Величество Король Михаил Первый (Михаил I). Супруга Короля — Её Величество Королева Ань (почётный титул). Наследница престола — Её Высочество Наследная Принцесса Майя.",
+          "text_vi": "Nguyên thủ quốc gia là Đức Vua Mikhail Đệ nhất (Mikhail I). Phu nhân là Hoàng hậu Anh. Người kế vị ngai vàng là Công chúa Kế vị Maya."
+        },
+        {
+          "num_ru": "Статьи 9–10. Престолонаследие и обязанности Династии",
+          "num_vi": "Điều 9–10. Kế vị và nghĩa vụ Hoàng tộc",
+          "text_ru": "Власть передаётся по наследству. Король вправе лично назначить преемника; при отсутствии назначения единственный дееспособный ребёнок Правителя становится главой государства автоматически. Члены Династии обязаны поддерживать авторитет Короны и чтить основы православия.",
+          "text_vi": "Quyền lực được truyền ngôi theo huyết thống hoặc do Quốc vương trực tiếp chỉ định. Các thành viên Hoàng tộc có nghĩa vụ bảo vệ uy tín Hoàng gia và tôn trọng nền tảng Chính thống giáo."
+        }
+      ]
+    },
+    {
+      "id": "const-ch3",
+      "code_ru": "Глава III",
+      "code_vi": "Chương III",
+      "title_ru": "Религия, светский характер права и судебная система",
+      "title_vi": "Tôn giáo, tính thế tục của pháp luật và hệ thống tư pháp",
+      "articles": [
+        {
+          "num_ru": "Статья 11. Государственная религия и духовный строй",
+          "num_vi": "Điều 11. Quốc giáo và đời sống tinh thần",
+          "text_ru": "Православие является официальной государственной религией Королевства. Признаётся право подданных на частное исповедание ислама, иудаизма, буддизма и католичества без права публичного миссионерства.",
+          "text_vi": "Chính thống giáo là quốc giáo chính thức của Vương quốc. Công dân có quyền thực hành riêng tư Hồi giáo, Do Thái giáo, Phật giáo và Công giáo nhưng không truyền giáo công khai."
+        },
+        {
+          "num_ru": "Статья 12. Светский характер права и суд",
+          "num_vi": "Điều 12. Tính thế tục của pháp luật và tòa án",
+          "text_ru": "В административных, бытовых и судебных вопросах государство является полностью светским. Решения принимаются на основании светских законов, принципов справедливости и здравого смысла. Высшим Судьёй является Монарх.",
+          "text_vi": "Trong các vấn đề hành chính, dân sự và tư pháp, nhà nước hoàn toàn mang tính thế tục. Phán quyết dựa trên luật pháp, công bằng và lẽ phải; Quốc vương là Thẩm phán tối cao."
+        }
+      ]
+    },
+    {
+      "id": "const-ch4",
+      "code_ru": "Глава IV",
+      "code_vi": "Chương IV",
+      "title_ru": "Права и обязанности граждан",
+      "title_vi": "Quyền và nghĩa vụ công dân",
+      "articles": [
+        {
+          "num_ru": "Статья 13. Равенство перед законом и обязанности",
+          "num_vi": "Điều 13. Bình đẳng trước pháp luật và nghĩa vụ",
+          "text_ru": "Все граждане равны перед светским законом; государство гарантирует право на защиту, адвоката и честный суд. Граждане обязаны соблюдать законы, уважать Корону и государственные символы.",
+          "text_vi": "Mọi công dân đều bình đẳng trước pháp luật thế tục và được đảm bảo quyền bào chữa, xét xử công bằng."
+        }
+      ]
+    },
+    {
+      "id": "const-ch5",
+      "code_ru": "Глава V",
+      "code_vi": "Chương V",
+      "title_ru": "Государственное управление и внешняя политика",
+      "title_vi": "Điều hành nhà nước và đối ngoại",
+      "articles": [
+        {
+          "num_ru": "Статьи 15–16. Кабинет Министров и дипломатия",
+          "num_vi": "Điều 15–16. Nội các và ngoại giao",
+          "text_ru": "Для оперативного управления действует подотчётный Королю Кабинет Министров (Министерство образования и просвещения, Министерство здравоохранения, Министерство финансов). Внешней политикой руководит лично Король Михаил I.",
+          "text_vi": "Nội các chịu trách nhiệm trực tiếp trước Quốc vương gồm Bộ Giáo dục, Bộ Y tế và Bộ Tài chính. Chính sách đối ngoại do Đức Vua trực tiếp lãnh đạo."
+        }
+      ]
+    },
+    {
+      "id": "const-ch6",
+      "code_ru": "Глава VI",
+      "code_vi": "Chương VI",
+      "title_ru": "Государственные праздники",
+      "title_vi": "Các ngày lễ quốc gia",
+      "articles": [
+        {
+          "num_ru": "Статья 17. Официальный календарь праздников",
+          "num_vi": "Điều 17. Lịch ngày lễ chính thức",
+          "text_ru": "Государственные праздники Тарвии: 1 января — Новый год; 7 января — Рождество Христово; 3 марта — День Основания Королевства (03.03.2026); Пасха; 8 июля — День любви, семьи и верности; 5 декабря — День Короля.",
+          "text_vi": "Các ngày lễ chính thức: 1/1 (Năm mới), 7/1 (Giáng sinh Chính thống), 3/3 (Ngày Thành lập Vương quốc 03.03.2026), Lễ Phục sinh, 8/7 (Ngày Gia đình & Hoàng tộc), 5/12 (Ngày Quốc vương)."
+        }
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "law-citizenship",
+      "code_ru": "Раздел II",
+      "code_vi": "Phần II",
+      "title_ru": "Закон «О гражданстве»",
+      "title_vi": "Luật Quốc tịch",
+      "summary_ru": "Паспорта серий TRV (18+) и J-TRV (до 18 лет), единый формат номера NNNN.XX.CCYY, основания 01–07, разрешение бипатризма.",
+      "summary_vi": "Hộ chiếu TRV (18+) và J-TRV (dưới 18), mã số chuẩn NNNN.XX.CCYY, 7 căn cứ cấp quốc tịch (01–07), cho phép song tịch.",
+      "articles": [
+        {
+          "num_ru": "Статья 3. Паспорта и нумерация NNNN.XX.CCYY",
+          "num_vi": "Điều 3. Hộ chiếu và hệ thống mã số NNNN.XX.CCYY",
+          "text_ru": "Паспорта выдаются Королевской канцелярией в формате NNNN.XX.CCYY: NNNN — сквозной реестровый номер; XX — категория (01 Прямая Королевская Семья, 11 Ближняя родственная линия, 21 Иная родственная линия, 02 Гражданин); CC — основание выдачи (01–07); YY — год выдачи.",
+          "text_vi": "Hộ chiếu do Văn phòng Hoàng gia cấp theo định dạng NNNN.XX.CCYY với NNNN là số thứ tự, XX là mã phân loại (01, 11, 21, 02), CC là căn cứ cấp (01–07) và YY là năm cấp."
+        },
+        {
+          "num_ru": "Статьи 4–6. Филиация и натурализация",
+          "num_vi": "Điều 4–6. Quốc tịch theo huyết thống và nhập tịch",
+          "text_ru": "Гражданство приобретается по праву рождения (jus sanguinis — если хотя бы один из родителей гражданин Тарвии), по прошению (натурализация с принесением Присяги) или прямым пожалованием Монарха. Детям с рождения оформляется паспорт J-TRV.",
+          "text_vi": "Quốc tịch được xác lập theo huyết thống (jus sanguinis), qua đơn xin nhập tịch kèm Lời thề hoặc do Quốc vương trực tiếp ban tặng. Trẻ em được cấp hộ chiếu J-TRV từ khi sinh."
+        },
+        {
+          "num_ru": "Статьи 7–11. Бипатризм и прекращение гражданства",
+          "num_vi": "Điều 7–11. Song tịch và chấm dứt quốc tịch",
+          "text_ru": "Королевство допускает множественное гражданство; наличие паспорта третьей страны не прекращает гражданство Тарвии. Добровольный выход или лишение гражданства оформляются исключительно Указом Короля.",
+          "text_vi": "Vương quốc cho phép đa quốc tịch. Việc từ bỏ hoặc tước quốc tịch chỉ được thực hiện thông qua Sắc lệnh của Quốc vương."
+        }
+      ]
+    },
+    {
+      "id": "law-economy",
+      "code_ru": "Раздел III",
+      "code_vi": "Phần III",
+      "title_ru": "Закон «Об экономике и финансовой системе»",
+      "title_vi": "Luật Kinh tế và Hệ thống Tài chính",
+      "summary_ru": "Двухуровневая казна (Государственная казна и Казна Династии), национальная валюта Солид (TSD, 1 TSD = 100 крон), налоги 0% / 5%.",
+      "summary_vi": "Ngân khố hai cấp, tiền tệ quốc gia Solid (TSD, 1 TSD = 100 Krona), thuế suất 0% đối ngoại và 5% nội bộ.",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–6. Структура казны",
+          "num_vi": "Điều 1–6. Cấu trúc Ngân khố",
+          "text_ru": "Единая казна разделяется на Государственную казну (публичный фонд развития и инфраструктуры) и Казну Династии (частная неприкосновенная собственность Королевской Семьи под грифом [ТАЙНА СЕМЬИ МОНАРХА]). Министерство финансов выполняет технические функции учёта.",
+          "text_vi": "Ngân khố gồm Ngân khố Nhà nước và Ngân khố Hoàng tộc (tài sản riêng bất khả xâm phạm của Hoàng gia)."
+        },
+        {
+          "num_ru": "Статьи 7–9. Национальная валюта Солид (TSD)",
+          "num_vi": "Điều 7–9. Tiền tệ quốc gia Solid (TSD)",
+          "text_ru": "Официальная денежная единица — Солид (TSD), дробная единица — Крона (1 TSD = 100 крон). Эмиссия осуществляется под прямым контролем Монарха со 100% обеспечением активами Казны Династии. Признаются резервные валюты RUB, USD и EUR.",
+          "text_vi": "Đơn vị tiền tệ chính thức là Solid (TSD), đơn vị nhỏ là Krona (1 TSD = 100 Krona), được bảo chứng 100% bởi tài sản của Ngân khố Hoàng tộc."
+        },
+        {
+          "num_ru": "Статьи 11–18. Налоговый кодекс и финансовая тайна",
+          "num_vi": "Điều 11–18. Luật Thuế và bảo mật tài chính",
+          "text_ru": "Ставка на внешние доходы резидентов — 0%, на внутренние доходы внутри экосистемы Тарвии — 5%. Финансовые профили резидентов охраняются абсолютной налоговой тайной.",
+          "text_vi": "Thuế thu nhập ngoài là 0%, thu nhập nội bộ trong hệ sinh thái Tarvia là 5%. Dữ liệu tài chính được bảo mật tuyệt đối."
+        }
+      ]
+    },
+    {
+      "id": "law-manifest",
+      "code_ru": "Раздел IV",
+      "code_vi": "Phần IV",
+      "title_ru": "Идеологический Манифест (Пять Столпов Тарвии)",
+      "title_vi": "Tuyên ngôn Tư tưởng (Năm Trụ cột Tarvia)",
+      "summary_ru": "Верность Традиции, Цифровой Суверенитет, Справедливая Иерархия, Непрерывное Развитие и Прогресс, Экономическая Свобода.",
+      "summary_vi": "Trung thành Truyền thống, Chủ quyền Kỹ thuật số, Trật tự Công bằng, Phát triển Liên tục và Tự do Kinh tế.",
+      "articles": [
+        {
+          "num_ru": "Пять Столпов",
+          "num_vi": "Năm Trụ cột",
+          "text_ru": "I. Верность Традиции. II. Цифровой Суверенитет (территория там, где наши люди и законы). III. Справедливая Иерархия. IV. Непрерывное Развитие и Прогресс. V. Экономическая Свобода вне лишней бюрократии.",
+          "text_vi": "I. Trung thành Truyền thống. II. Chủ quyền Kỹ thuật số. III. Trật tự Công bằng. IV. Phát triển & Tiến bộ Liên tục. V. Tự do Kinh tế."
+        }
+      ]
+    },
+    {
+      "id": "law-oaths",
+      "code_ru": "Раздел V",
+      "code_vi": "Phần V",
+      "title_ru": "Торжественные Присяги Королевства",
+      "title_vi": "Lời thề Trang trọng của Vương quốc",
+      "summary_ru": "Текст Торжественной Присяги подданного Тарвии при вступлении в гражданство.",
+      "summary_vi": "Nội dung Lời thề Công dân khi nhập quốc tịch Vương quốc Tarvia.",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Присяга подданного Тарвии",
+          "num_vi": "Điều 1. Lời thề Công dân Tarvia",
+          "text_ru": "«Я, (Имя Фамилия), вступая в гражданство Суверенного Королевства Тарвия, перед лицом Всемогущего Бога и Его Величества Короля, клянусь быть верным и преданным подданным Короны. Обещаю свято соблюдать Конституцию и законы Королевства, почитать его традиции и государственные символы...»",
+          "text_vi": "«Tôi, (Họ và tên), khi gia nhập quốc tịch Vương quốc Có chủ quyền Tarvia, xin thề trung thành với Hoàng gia, tuân thủ Hiến pháp và luật pháp Vương quốc, tôn trọng truyền thống và quốc huy...»"
+        }
+      ]
+    },
+    {
+      "id": "law-skit",
+      "code_ru": "Раздел VI",
+      "code_vi": "Phần VI",
+      "title_ru": "Система классификации информации Тарвии (СКИТ)",
+      "title_vi": "Hệ thống Phân loại Thông tin Tarvia (SKIT)",
+      "summary_ru": "Единые грифы маркировки документов: [ОБНАРОДОВАНО], [ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ], [ТАЙНА СЕМЬИ МОНАРХА].",
+      "summary_vi": "Quy chuẩn nhãn bảo mật tài liệu: [CÔNG BỐ], [NỘI BỘ], [BÍ MẬT HOÀNG GIA].",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–2. Уровни доступа",
+          "num_vi": "Điều 1–2. Các cấp độ truy cập",
+          "text_ru": "[ОБНАРОДОВАНО] — открытые законы, сайт и публичные указы. [ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ] — внутренние регламенты и черновики. [ТАЙНА СЕМЬИ МОНАРХА] — личные данные, имущество и активы Казны Династии (публикация без разрешения Короля запрещена).",
+          "text_vi": "[CÔNG BỐ] dành cho văn bản công khai trên trang web. [NỘI BỘ] cho quy trình nội bộ. [BÍ MẬT HOÀNG GIA] cho thông tin riêng tư và tài sản Hoàng gia."
+        }
+      ]
+    }
+  ],
+  "updates": [
+    {
+      "id": "upd-2026-11-30",
+      "date": "2026-11-30",
+      "number": "Поправка № 2026-02",
+      "number_vi": "Sửa đổi số 2026-02",
+      "target": "law",
+      "parent_id": "law-citizenship",
+      "title_ru": "Утверждён единый формат паспортов NNNN.XX.CCYY",
+      "title_vi": "Phê duyệt định dạng mã số hộ chiếu NNNN.XX.CCYY",
+      "text_ru": "В Раздел II (Закон «О гражданстве») введена единая десятизначная нумерация паспортов серий TRV и J-TRV с постоянными кодами категорий 01/11/21/02 и семью основаниями выдачи (01–07).",
+      "text_vi": "Phần II (Luật Quốc tịch) chính thức áp dụng hệ thống mã số hộ chiếu 10 chữ số NNNN.XX.CCYY với các mã phân loại 01/11/21/02 và căn cứ cấp 01–07."
+    },
+    {
+      "id": "upd-2026-03-03",
+      "date": "2026-03-03",
+      "number": "Акт № 2026-01",
+      "number_vi": "Văn bản số 2026-01",
+      "target": "constitution",
+      "parent_id": "const-ch1",
+      "title_ru": "Принятие Свода законов Суверенного Королевства Тарвия",
+      "title_vi": "Ban hành Bộ luật Vương quốc Có chủ quyền Tarvia",
+      "text_ru": "Утверждена единая консолидированная редакция Конституции, Законов «О гражданстве» и «Об экономике», Идеологического Манифеста, Присяг и системы СКИТ.",
+      "text_vi": "Thông qua bản hợp nhất Hiến pháp, Luật Quốc tịch, Luật Kinh tế, Tuyên ngôn Tư tưởng, Lời thề và hệ thống SKIT."
+    }
+  ]
+}
