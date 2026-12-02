@@ -119,10 +119,6 @@
           <button type="button" class="lang-btn active px-2.5 py-1 rounded-md transition-colors" data-lang="ru">RU</button>
           <button type="button" class="lang-btn px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition-colors" data-lang="vi">VI</button>
         </div>
-
-        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium bg-white/5 text-slate-300 border border-white/10 tracking-wide" data-i18n="badge_public">
-          [ОБНАРОДОВАНО]
-        </span>
         <button id="mobileMenuBtn" type="button" aria-label="Открыть меню" class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-white/10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
@@ -244,6 +240,22 @@
           </p>
         </div>
       </div>
+
+      <!-- Laws & Decrees CTA Rectangle -->
+      <a href="laws.html" class="mt-6 glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-tarvia-gold/35 hover:border-tarvia-gold/75 group">
+        <div class="space-y-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300" data-i18n="about_laws_kicker">Правовая база Королевства</span>
+          <h3 class="text-lg sm:text-xl font-semibold text-white group-hover:text-amber-200 transition-colors" data-i18n="about_laws_title">
+            Свод законов, Конституция и указы
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300" data-i18n="about_laws_desc">
+            Полный текст Конституции, органических законов и обнародованных актов Короля с поиском по статьям.
+          </p>
+        </div>
+        <span class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#050914] font-semibold text-xs sm:text-sm group-hover:bg-[#e5c14f] transition-colors" data-i18n="about_laws_btn">
+          Подробнее ознакомиться с законами →
+        </span>
+      </a>
 
       <!-- Large Official Flag Showcase -->
       <div class="mt-8 glass-card rounded-2xl p-6 sm:p-8 lg:p-10">
@@ -655,7 +667,7 @@
         <span data-i18n-html="footer_left"><strong class="text-white">Суверенное Королевство Тарвия</strong> • Короне — верность, народу — процветание</span>
       </div>
       <div data-i18n="footer_right">
-        Основано 03.03.2026 • Гриф [ОБНАРОДОВАНО]
+        Основано 03.03.2026 • Официальный портал
       </div>
     </div>
   </footer>
@@ -673,7 +685,6 @@
         nav_citizenship: 'Гражданство',
         nav_holidays: 'Традиции',
         nav_laws: 'Законы и указы',
-        badge_public: '[ОБНАРОДОВАНО]',
         hero_founded: 'Основано 3 марта 2026 года',
         hero_title_prefix: 'Суверенное Королевство',
         hero_title_name: 'Тарвия',
@@ -698,6 +709,10 @@
         about_c2_desc: 'Официальной религией Королевства является православие. При этом за подданными признаётся право на частное исповедание ислама, иудаизма, буддизма и католичества.',
         about_c3_title: 'Культура двух языков',
         about_c3_desc: 'Государственным языком делопроизводства является русский язык, а вьетнамский язык наделён статусом признанного регионального языка Королевства.',
+        about_laws_kicker: 'Правовая база Королевства',
+        about_laws_title: 'Свод законов, Конституция и указы',
+        about_laws_desc: 'Полный текст Конституции, органических законов и обнародованных актов Короля с поиском по статьям.',
+        about_laws_btn: 'Подробнее ознакомиться с законами →',
         flag_kicker: 'Государственный флаг',
         flag_title: 'Триколор и созвездие «Млечный путь»',
         flag_desc: 'В центре равновеликого полотнища расположен тёмно-синий круг с золотой каймой — символ ночного неба и бесконечности, внутри которого сияют золотое Солнце и двенадцать восьмиконечных звёзд.',
@@ -821,7 +836,7 @@
         h6_t: 'День Короля',
         h6_s: 'Официальный праздник в честь Его Величества Короля Михаила I.',
         footer_left: '<strong class="text-white">Суверенное Королевство Тарвия</strong> • Короне — верность, народу — процветание',
-        footer_right: 'Основано 03.03.2026 • Гриф [ОБНАРОДОВАНО]'
+        footer_right: 'Основано 03.03.2026 • Официальный портал'
       },
       vi: {
         page_title: 'Vương quốc Chủ quyền Tarvia — Cổng thông tin Chính thức',
@@ -834,7 +849,6 @@
         nav_citizenship: 'Quốc tịch',
         nav_holidays: 'Truyền thống',
         nav_laws: 'Luật & Sắc lệnh',
-        badge_public: '[CÔNG BỐ CÔNG KHAI]',
         hero_founded: 'Thành lập ngày 3 tháng 3 năm 2026',
         hero_title_prefix: 'Vương quốc Chủ quyền',
         hero_title_name: 'Tarvia',
@@ -859,6 +873,10 @@
         about_c2_desc: 'Chính thống giáo là tôn giáo chính thức của Vương quốc. Đồng thời, thần dân được công nhận quyền tự do tín ngưỡng riêng tư đối với Hồi giáo, Do Thái giáo, Phật giáo và Công giáo.',
         about_c3_title: 'Văn hóa song ngữ',
         about_c3_desc: 'Tiếng Nga là ngôn ngữ hành chính chính thức của Nhà nước, còn tiếng Việt được công nhận là ngôn ngữ khu vực chính thức của Vương quốc.',
+        about_laws_kicker: 'Cơ sở pháp lý Vương quốc',
+        about_laws_title: 'Bộ luật, Hiến pháp và Sắc lệnh',
+        about_laws_desc: 'Toàn văn Hiến pháp, các đạo luật và sắc lệnh công bố của Quốc vương kèm công cụ tìm kiếm.',
+        about_laws_btn: 'Tìm hiểu chi tiết luật pháp →',
         flag_kicker: 'Quốc kỳ Vương quốc',
         flag_title: 'Cờ tam sắc và chòm sao «Dải Ngân Hà»',
         flag_desc: 'Ở trung tâm lá cờ ba sọc ngang đều nhau là hình tròn xanh thẫm viền vàng — biểu tượng của bầu trời đêm và sự vô tận, bên trong tỏa sáng Mặt trời vàng cùng mười hai ngôi sao tám cánh.',
@@ -982,7 +1000,7 @@
         h6_t: 'Ngày của Quốc vương',
         h6_s: 'Ngày lễ chính thức tôn vinh Đức Vua Mikhail Đệ nhất.',
         footer_left: '<strong class="text-white">Vương quốc Chủ quyền Tarvia</strong> • Trung thành với Vương miện — Thịnh vượng cho Nhân dân',
-        footer_right: 'Thành lập 03.03.2026 • Phân loại [CÔNG BỐ CÔNG KHAI]'
+        footer_right: 'Thành lập 03.03.2026 • Cổng thông tin chính thức'
       }
     };
 

@@ -1,7 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-02",
-    "classification": "[ОБНАРОДОВАНО]"
+    "updated_at": "2026-12-02"
   },
   "constitution": [
     {
@@ -140,8 +139,8 @@
   "laws": [
     {
       "id": "law-citizenship",
-      "code_ru": "Раздел II",
-      "code_vi": "Phần II",
+      "code_ru": "Закон № 1",
+      "code_vi": "Luật số 1",
       "title_ru": "Закон «О гражданстве»",
       "title_vi": "Luật Quốc tịch",
       "summary_ru": "Паспорта серий TRV (18+) и J-TRV (до 18 лет), единый формат номера NNNN.XX.CCYY, основания 01–07, разрешение бипатризма.",
@@ -169,8 +168,8 @@
     },
     {
       "id": "law-economy",
-      "code_ru": "Раздел III",
-      "code_vi": "Phần III",
+      "code_ru": "Закон № 2",
+      "code_vi": "Luật số 2",
       "title_ru": "Закон «Об экономике и финансовой системе»",
       "title_vi": "Luật Kinh tế và Hệ thống Tài chính",
       "summary_ru": "Двухуровневая казна (Государственная казна и Казна Династии), национальная валюта Солид (TSD, 1 TSD = 100 крон), налоги 0% / 5%.",
@@ -179,7 +178,7 @@
         {
           "num_ru": "Статьи 1–6. Структура казны",
           "num_vi": "Điều 1–6. Cấu trúc Ngân khố",
-          "text_ru": "Единая казна разделяется на Государственную казну (публичный фонд развития и инфраструктуры) и Казну Династии (частная неприкосновенная собственность Королевской Семьи под грифом [ТАЙНА СЕМЬИ МОНАРХА]). Министерство финансов выполняет технические функции учёта.",
+          "text_ru": "Единая казна разделяется на Государственную казну (публичный фонд развития и инфраструктуры) и Казну Династии (частная неприкосновенная собственность Королевской Семьи). Министерство финансов выполняет технические функции учёта.",
           "text_vi": "Ngân khố gồm Ngân khố Nhà nước và Ngân khố Hoàng tộc (tài sản riêng bất khả xâm phạm của Hoàng gia)."
         },
         {
@@ -197,9 +196,211 @@
       ]
     },
     {
+      "id": "law-symbols",
+      "code_ru": "Закон № 3",
+      "code_vi": "Luật số 3",
+      "title_ru": "Закон «О государственной символике и разграничении гербов»",
+      "title_vi": "Luật về Quốc huy, Quốc kỳ và Phân định Huy hiệu",
+      "summary_ru": "Правила применения Государственного флага, разграничение Государственного герба и фамильного Герба Династии Гришаниных, статус цифровой печати и подписи.",
+      "summary_vi": "Quy định sử dụng Quốc kỳ, phân định Quốc huy và Gia huy Hoàng tộc Grishanin, giá trị của con dấu và chữ ký kỹ thuật số.",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Государственный флаг и правила его применения",
+          "num_vi": "Điều 1. Quốc kỳ và quy tắc sử dụng",
+          "text_ru": "Полный Государственный флаг (бело-жёлто-красный триколор с тёмно-синим медальоном, золотым Солнцем и созвездием «Млечный путь» из 12 звёзд) используется на официальных ресурсах, паспортах серий TRV и J-TRV, указах и представительных материалах. Упрощённый триколор допускается как декоративный акцент в обводках, рамках, интерфейсах и элементах монеты Солида.",
+          "text_vi": "Quốc kỳ đầy đủ (ba dải Trắng-Vàng-Đỏ với vòng tròn xanh đậm, Mặt trời vàng và 12 ngôi sao Ngân Hà) được sử dụng trên cổng thông tin chính thức, hộ chiếu TRV/J-TRV và sắc lệnh. Dải ba màu đơn giản chỉ dùng làm điểm nhấn trang trí trên viền, giao diện và đồng xu Solid."
+        },
+        {
+          "num_ru": "Статья 2. Разграничение Государственного герба и Герба Династии",
+          "num_vi": "Điều 2. Phân định Quốc huy và Gia huy Hoàng tộc",
+          "text_ru": "Государственный герб (золотая корона и тёмно-синяя сова в обрамлении оливковой и дубовой ветвей) является символом государства и Королевской канцелярии. Герб Правящей Династии Гришаниных (фиолетовый щит с золотым грифоном и серебряной совой, рыцарский шлем с короной и фиолетово-золотой намёт) является исключительной фамильной собственностью Королевского Дома и используется только в документах и проектах Королевской Семьи либо с прямого разрешения Монарха.",
+          "text_vi": "Quốc huy (vương miện vàng và chim cú xanh đậm) là biểu tượng của nhà nước và Văn phòng Hoàng gia. Gia huy Hoàng tộc Grishanin (khiên tím với điểu sư vàng, cú bạc, mũ giáp và vương miện) là tài sản riêng của Hoàng gia và chỉ được sử dụng khi có sự cho phép trực tiếp của Quốc vương."
+        },
+        {
+          "num_ru": "Статья 3. Официальная печать и подпись",
+          "num_vi": "Điều 3. Con dấu và chữ ký chính thức",
+          "text_ru": "Королевская канцелярия использует официальную круглую печать с изображением Государственного герба (в синем или золотом исполнении). Электронные указы, грамоты и акты могут заверяться цифровой печатью Канцелярии и факсимиле личной подписи Его Величества Короля Михаила I.",
+          "text_vi": "Văn phòng Hoàng gia sử dụng con dấu tròn chính thức mang hình Quốc huy (màu xanh hoặc vàng). Các sắc lệnh và văn bản điện tử có thể được xác thực bằng con dấu kỹ thuật số và chữ ký của Đức Vua Mikhail I."
+        }
+      ]
+    },
+    {
+      "id": "law-publications",
+      "code_ru": "Закон № 4",
+      "code_vi": "Luật số 4",
+      "title_ru": "Закон «Об официальных публикациях и двуязычии»",
+      "title_vi": "Luật về Công bố Chính thức và Song ngữ",
+      "summary_ru": "Статус официального портала Королевства, порядок публикации новых законов и указов, а также правило двуязычия (RU/VI).",
+      "summary_vi": "Địa vị cổng thông tin chính thức của Vương quốc, quy trình công bố luật và sắc lệnh mới cùng quy tắc song ngữ (Nga/Việt).",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Официальный источник публикации",
+          "num_vi": "Điều 1. Nguồn công bố chính thức",
+          "text_ru": "Единственным официальным публичным источником обнародования правовых актов Королевства Тарвия признаётся официальный портал Королевства в сети Интернет. Публичные законы, поправки и указы вступают в силу со дня их подписания Монархом, если в самом акте не указан иной срок.",
+          "text_vi": "Cổng thông tin điện tử chính thức của Vương quốc Tarvia là nguồn công bố công khai duy nhất đối với các văn bản pháp lý. Luật, sửa đổi và sắc lệnh công khai có hiệu lực kể từ ngày Quốc vương ký ban hành trừ khi có quy định khác."
+        },
+        {
+          "num_ru": "Статья 2. Порядок ведения ленты официальных указов",
+          "num_vi": "Điều 2. Quy tắc cập nhật bảng tin sắc lệnh",
+          "text_ru": "В публичную ленту «Новые указы» включаются исключительно значимые государственные акты: принятие новых законов, поправки в Конституцию и ключевые указы Короля. Вспомогательные технические изменения не подлежат публикации в ленте.",
+          "text_vi": "Bảng tin «Sắc lệnh mới» chỉ đăng tải các văn bản nhà nước quan trọng: luật mới, sửa đổi Hiến pháp và các sắc lệnh trọng yếu của Quốc vương."
+        },
+        {
+          "num_ru": "Статья 3. Двуязычие и приоритет текста",
+          "num_vi": "Điều 3. Song ngữ và quyền ưu tiên văn bản",
+          "text_ru": "Государственные акты на официальном портале публикуются на государственном языке делопроизводства (русском) и признанном региональном языке Королевства (вьетнамском). В случае смысловых расхождений между переводами приоритетную юридическую силу имеет оригинальный текст на русском языке.",
+          "text_vi": "Các văn bản nhà nước trên cổng thông tin được đăng tải bằng tiếng Nga (ngôn ngữ hành chính) và tiếng Việt (ngôn ngữ khu vực). Trong trường hợp có sự khác biệt về cách hiểu, văn bản gốc bằng tiếng Nga có giá trị pháp lý cao nhất."
+        }
+      ]
+    },
+    {
+      "id": "law-projects",
+      "code_ru": "Закон № 5",
+      "code_vi": "Luật số 5",
+      "title_ru": "Закон «О Королевских проектах и предпринимательской деятельности»",
+      "title_vi": "Luật về Dự án Hoàng gia và Hoạt động Kinh doanh",
+      "summary_ru": "Свобода частного бизнеса и расчётов между гражданами в Солидах (TSD) без разрешений; запрет коммерческого использования бренда «Тарвия» без согласия Монарха.",
+      "summary_vi": "Tự do kinh doanh và thanh toán bằng Solid (TSD) giữa công dân; nghiêm cấm sử dụng thương hiệu Tarvia vì mục đích thương mại khi chưa được Quốc vương cho phép.",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Понятие Королевского проекта и свобода предпринимательства",
+          "num_vi": "Điều 1. Dự án Hoàng gia và tự do kinh doanh",
+          "text_ru": "Королевским проектом признаётся инициатива, учреждённая Монархом или получившая официальный статус под эгидой Тарвии. Частная предпринимательская деятельность граждан и взаимные расчёты между ними в Солидах (TSD) осуществляются свободно и не требуют специального разрешения Монарха.",
+          "text_vi": "Dự án Hoàng gia là sáng kiến do Quốc vương thành lập hoặc công nhận chính thức. Hoạt động kinh doanh tư nhân và giao dịch bằng Solid (TSD) giữa các công dân được thực hiện tự do mà không cần giấy phép riêng."
+        },
+        {
+          "num_ru": "Статья 2. Учреждение проектов и защита бренда",
+          "num_vi": "Điều 2. Thành lập dự án và bảo vệ thương hiệu",
+          "text_ru": "Проекты Короля и Королевской Семьи получают статус Королевских автоматически. Коммерческое использование наименования «Тарвия», символики и гербов сторонними лицами и частными проектами строго запрещено без письменного разрешения Монарха либо лицензии Министерства финансов.",
+          "text_vi": "Các dự án của Hoàng gia tự động mang tư cách Dự án Hoàng gia. Nghiêm cấm sử dụng tên gọi «Tarvia», quốc kỳ hoặc quốc huy cho mục đích thương mại khi chưa có văn bản cho phép của Quốc vương hoặc giấy phép của Bộ Tài chính."
+        },
+        {
+          "num_ru": "Статьи 3–4. Налоговый режим и прекращение статуса",
+          "num_vi": "Điều 3–4. Chế độ thuế và thu hồi tư cách",
+          "text_ru": "Налогообложение регулируется исключительно Законом № 2 (0% — внешний доход, 5% — внутренний доход экосистемы). Статус Королевского проекта может быть отозван решением Монарха при нарушении законов или ущербе репутации Короны.",
+          "text_vi": "Thuế suất áp dụng theo Luật số 2 (0% thu nhập ngoài, 5% thu nhập nội bộ). Tư cách Dự án Hoàng gia có thể bị Quốc vương thu hồi nếu vi phạm pháp luật."
+        }
+      ]
+    },
+    {
+      "id": "law-reputation",
+      "code_ru": "Закон № 6",
+      "code_vi": "Luật số 6",
+      "title_ru": "Закон «О защите имени, репутации и цифровых активов Короны»",
+      "title_vi": "Luật Bảo vệ Danh tiếng và Tài sản Kỹ thuật số của Hoàng gia",
+      "summary_ru": "Исключительные права Короны на бренд, домены и символы Тарвии; запрет самовольного представительства от имени государства.",
+      "summary_vi": "Độc quyền của Hoàng gia đối với tên gọi, tên miền và biểu tượng Tarvia; cấm tự ý đại diện cho Vương quốc.",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Исключительные права на наименование и символы",
+          "num_vi": "Điều 1. Độc quyền tên gọi và biểu tượng",
+          "text_ru": "Наименования «Королевство Тарвия», «Тарвия», «Tarvia», код «TRV», флаг, гербы и знак Солида (TSD) являются исключительной собственностью Короны. Запрещена самовольная регистрация доменов, каналов и площадок, имитирующих официальные ресурсы Тарвии.",
+          "text_vi": "Tên gọi «Tarvia», mã «TRV», quốc kỳ, quốc huy và biểu tượng Solid là tài sản độc quyền của Hoàng gia. Nghiêm cấm đăng ký tên miền hoặc kênh giả mạo cổng thông tin chính thức."
+        },
+        {
+          "num_ru": "Статьи 2–4. Запрет ложного представительства и цифровые активы",
+          "num_vi": "Điều 2–4. Cấm giả mạo đại diện và tài sản số",
+          "text_ru": "Выступать от имени Тарвии вправе только Монарх либо лицо с письменным мандатом. Все официальные порталы, реестры, печати и исходники принадлежат Короне. Посягательство на репутацию и активы влечёт меры вплоть до цифровой изоляции или лишения гражданства.",
+          "text_vi": "Chỉ Quốc vương hoặc người có ủy quyền bằng văn bản mới được phát ngôn thay mặt Vương quốc. Hành vi vi phạm có thể dẫn đến biện pháp cách ly kỹ thuật số hoặc tước quốc tịch."
+        }
+      ]
+    },
+    {
+      "id": "law-education",
+      "code_ru": "Закон № 7",
+      "code_vi": "Luật số 7",
+      "title_ru": "Закон «Об образовании, языковой среде и развитии подданных»",
+      "title_vi": "Luật về Giáo dục, Môi trường Song ngữ và Phát triển Công dân",
+      "summary_ru": "Свобода образования, развитие двуязычной среды (русский и вьетнамский), светский характер просвещения и поддержка талантов.",
+      "summary_vi": "Tự do giáo dục, phát triển môi trường song ngữ Nga–Việt, tính thế tục trong đào tạo và hỗ trợ tài năng.",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–2. Непрерывное развитие и двуязычие",
+          "num_vi": "Điều 1–2. Phát triển liên tục và song ngữ",
+          "text_ru": "Интеллектуальный и профессиональный рост подданных является высшей ценностью Тарвии. Королевство поддерживает двуязычную среду (русский и вьетнамский языки) и поощряет освоение мировых языков и современных технологий.",
+          "text_vi": "Sự phát triển trí tuệ và chuyên môn của công dân là giá trị cốt lõi. Vương quốc khuyến khích môi trường song ngữ Nga–Việt cùng các kỹ năng công nghệ hiện đại."
+        },
+        {
+          "num_ru": "Статьи 3–4. Роль Министерства образования и гранты",
+          "num_vi": "Điều 3–4. Vai trò của Bộ Giáo dục và học bổng",
+          "text_ru": "Министерство образования обеспечивает светский характер просвещения и сохранение культурного кода без подмены прав родителей. Королевство вправе учреждать образовательные гранты и стипендии.",
+          "text_vi": "Bộ Giáo dục đảm bảo tính thế tục và gìn giữ bản sắc văn hóa mà không thay thế quyền nuôi dạy của phụ huynh."
+        }
+      ]
+    },
+    {
+      "id": "law-arbitration",
+      "code_ru": "Закон № 8",
+      "code_vi": "Luật số 8",
+      "title_ru": "Закон «О мирном урегулировании споров и Королевском арбитраже»",
+      "title_vi": "Luật về Hòa giải Tranh chấp và Trọng tài Hoàng gia",
+      "summary_ru": "Двухэтапная процедура разрешения споров: прямые переговоры и обращение в Королевский арбитраж по принципам здравого смысла без волокиты.",
+      "summary_vi": "Quy trình giải quyết tranh chấp hai bước: thương lượng trực tiếp và Trọng tài Hoàng gia dựa trên lẽ phải, không rườm rà.",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–2. Принципы и прямые переговоры",
+          "num_vi": "Điều 1–2. Nguyên tắc và thương lượng trực tiếp",
+          "text_ru": "Споры разрешаются на основе светского права, справедливости и здравого смысла. До обращения в арбитраж стороны обязаны попытаться заключить мировое соглашение путём прямых переговоров.",
+          "text_vi": "Tranh chấp được giải quyết dựa trên pháp luật thế tục, sự công bằng và lẽ phải, ưu tiên hòa giải trực tiếp giữa các bên."
+        },
+        {
+          "num_ru": "Статьи 3–4. Королевский арбитраж и обязательность решения",
+          "num_vi": "Điều 3–4. Trọng tài Hoàng gia và hiệu lực phán quyết",
+          "text_ru": "При недостижении согласия любая сторона вправе обратиться к Его Величеству Королю с изложением сути спора и доказательствами. Решение Короля является окончательным, обжалованию не подлежит, а уклонение от его исполнения влечёт меры вплоть до цифровой изоляции.",
+          "text_vi": "Nếu không đạt được thỏa thuận, các bên có quyền trình lên Đức Vua xem xét. Phán quyết của Quốc vương là quyết định cuối cùng và bắt buộc thi hành."
+        }
+      ]
+    },
+    {
+      "id": "law-family",
+      "code_ru": "Закон № 9",
+      "code_vi": "Luật số 9",
+      "title_ru": "Закон «О семье, браке и защите детства»",
+      "title_vi": "Luật về Gia đình, Hôn nhân và Bảo vệ Trẻ em",
+      "summary_ru": "Признание законных браков, заключённых в других странах, внесение сведений о браке в Реестр и отметка в паспорте, приоритет защиты детей (J-TRV).",
+      "summary_vi": "Công nhận hôn nhân hợp pháp đăng ký tại nước ngoài, ghi nhận vào Sổ đăng ký hộ chiếu và bảo vệ quyền lợi trẻ em (J-TRV).",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–2. Статус семьи, признание браков и отметка в паспорте",
+          "num_vi": "Điều 1–2. Địa vị gia đình, công nhận hôn nhân và ghi chú hộ chiếu",
+          "text_ru": "Тарвия признаёт брачный союз мужчины и женщины, законно зарегистрированный в РФ, Вьетнаме или ином государстве, без повторной регистрации. При предоставлении свидетельства о браке Канцелярия вносит запись в Государственный реестр паспортов и по желанию гражданина проставляет отметку при выпуске или перевыпуске паспорта.",
+          "text_vi": "Tarvia công nhận hôn nhân hợp pháp giữa nam và nữ được đăng ký tại Nga, Việt Nam hoặc quốc gia khác. Khi xuất trình giấy chứng nhận kết hôn, Văn phòng Hoàng gia cập nhật vào Sổ đăng ký và có thể ghi chú trên hộ chiếu khi cấp hoặc cấp lại."
+        },
+        {
+          "num_ru": "Статьи 3–4. Защита детства и преемственность поколений",
+          "num_vi": "Điều 3–4. Bảo vệ trẻ em và tài sản gia đình",
+          "text_ru": "Защита интересов несовершеннолетних граждан (J-TRV) является приоритетом Короны. Гарантируется неприкосновенность семейной собственности и право формировать целевые сбережения и фонды для детей.",
+          "text_vi": "Bảo vệ quyền lợi công dân vị thành niên (J-TRV) là ưu tiên hàng đầu. Tài sản gia đình và quỹ tiết kiệm cho con cái được bảo hộ toàn diện."
+        }
+      ]
+    },
+    {
+      "id": "law-eresidency-isolation",
+      "code_ru": "Закон № 10",
+      "code_vi": "Luật số 10",
+      "title_ru": "Закон «О цифровом резидентстве (e-Residency) и режиме цифровой изоляции»",
+      "title_vi": "Luật về Cư trú Kỹ thuật số (e-Residency) và Chế độ Cách ly Kỹ thuật số",
+      "summary_ru": "Электронная виза E-TRV для ведения бизнеса в Тарвии без гражданства; 4-ступенчатая шкала санкций и режим цифровой изоляции (ограничение прав по номеру паспорта).",
+      "summary_vi": "Thị thực điện tử E-TRV để kinh doanh tại Tarvia không cần quốc tịch; thang chế tài 4 cấp và chế độ cách ly kỹ thuật số theo mã số hộ chiếu.",
+      "articles": [
+        {
+          "num_ru": "Статья 1. Цифровое резидентство (Электронная виза серии E-TRV)",
+          "num_vi": "Điều 1. Cư trú kỹ thuật số (Thị thực điện tử E-TRV)",
+          "text_ru": "Лица без гражданства Тарвии могут получить статус Цифрового резидента (виза серии E-TRV) для ведения бизнеса в экосистеме Тарвии и расчётов в Солидах (TSD) без приобретения гражданства, паспорта TRV и политических прав. Статус отзывается Указом Короля.",
+          "text_vi": "Người không có quốc tịch Tarvia có thể nhận tư cách Cư dân Kỹ thuật số (E-TRV) để kinh doanh và giao dịch bằng Solid (TSD) mà không có hộ chiếu TRV hay quyền chính trị."
+        },
+        {
+          "num_ru": "Статьи 2–4. Шкала санкций и режим цифровой изоляции",
+          "num_vi": "Điều 2–4. Thang chế tài và chế độ cách ly kỹ thuật số",
+          "text_ru": "Установлена шкала мер: предупреждение → штраф в Солидах (TSD) → режим цифровой изоляции (статус паспорта «ОГРАНИЧЕН» в Реестре с запретом на бизнес, делопроизводство, оформление документов и участие на площадках Королевства) → лишение гражданства (статус «АННУЛИРОВАН») или отзыв визы E-TRV.",
+          "text_vi": "Thang xử phạt gồm: cảnh cáo → phạt bằng Solid (TSD) → chế độ cách ly kỹ thuật số (hộ chiếu mang trạng thái «HẠN CHẾ», cấm kinh doanh, làm thủ tục hành chính và tham gia diễn đàn) → tước quốc tịch («HỦY BỎ») hoặc thu hồi thị thực E-TRV."
+        }
+      ]
+    },
+    {
       "id": "law-manifest",
-      "code_ru": "Раздел IV",
-      "code_vi": "Phần IV",
+      "code_ru": "Манифест",
+      "code_vi": "Tuyên ngôn",
       "title_ru": "Идеологический Манифест (Пять Столпов Тарвии)",
       "title_vi": "Tuyên ngôn Tư tưởng (Năm Trụ cột Tarvia)",
       "summary_ru": "Верность Традиции, Цифровой Суверенитет, Справедливая Иерархия, Непрерывное Развитие и Прогресс, Экономическая Свобода.",
@@ -215,8 +416,8 @@
     },
     {
       "id": "law-oaths",
-      "code_ru": "Раздел V",
-      "code_vi": "Phần V",
+      "code_ru": "Присяга",
+      "code_vi": "Lời thề",
       "title_ru": "Торжественные Присяги Королевства",
       "title_vi": "Lời thề Trang trọng của Vương quốc",
       "summary_ru": "Текст Торжественной Присяги подданного Тарвии при вступлении в гражданство.",
@@ -229,49 +430,80 @@
           "text_vi": "«Tôi, (Họ và tên), khi gia nhập quốc tịch Vương quốc Có chủ quyền Tarvia, xin thề trung thành với Hoàng gia, tuân thủ Hiến pháp và luật pháp Vương quốc, tôn trọng truyền thống và quốc huy...»"
         }
       ]
-    },
-    {
-      "id": "law-skit",
-      "code_ru": "Раздел VI",
-      "code_vi": "Phần VI",
-      "title_ru": "Система классификации информации Тарвии (СКИТ)",
-      "title_vi": "Hệ thống Phân loại Thông tin Tarvia (SKIT)",
-      "summary_ru": "Единые грифы маркировки документов: [ОБНАРОДОВАНО], [ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ], [ТАЙНА СЕМЬИ МОНАРХА].",
-      "summary_vi": "Quy chuẩn nhãn bảo mật tài liệu: [CÔNG BỐ], [NỘI BỘ], [BÍ MẬT HOÀNG GIA].",
-      "articles": [
-        {
-          "num_ru": "Статьи 1–2. Уровни доступа",
-          "num_vi": "Điều 1–2. Các cấp độ truy cập",
-          "text_ru": "[ОБНАРОДОВАНО] — открытые законы, сайт и публичные указы. [ДЛЯ СЛУЖЕБНОГО ПОЛЬЗОВАНИЯ] — внутренние регламенты и черновики. [ТАЙНА СЕМЬИ МОНАРХА] — личные данные, имущество и активы Казны Династии (публикация без разрешения Короля запрещена).",
-          "text_vi": "[CÔNG BỐ] dành cho văn bản công khai trên trang web. [NỘI BỘ] cho quy trình nội bộ. [BÍ MẬT HOÀNG GIA] cho thông tin riêng tư và tài sản Hoàng gia."
-        }
-      ]
     }
   ],
   "updates": [
     {
+      "id": "upd-2026-12-02-law10",
+      "date": "2026-12-02",
+      "number": "Закон № 10",
+      "number_vi": "Luật số 10",
+      "target": "law",
+      "parent_id": "law-eresidency-isolation",
+      "title_ru": "Введены цифровое резидентство (E-TRV) и режим цифровой изоляции",
+      "title_vi": "Ban hành Cư trú Kỹ thuật số (E-TRV) và Chế độ Cách ly Kỹ thuật số",
+      "text_ru": "Учреждена электронная виза серии E-TRV для ведения бизнеса негражданами в экосистеме Тарвии, а также закреплена шкала санкций с режимом цифровой изоляции (статус «ОГРАНИЧЕН» по номеру паспорта).",
+      "text_vi": "Thiết lập thị thực điện tử E-TRV cho hoạt động kinh doanh không cần quốc tịch và chế độ cách ly kỹ thuật số theo mã hộ chiếu."
+    },
+    {
+      "id": "upd-2026-12-02-law5-9",
+      "date": "2026-12-02",
+      "number": "Законы № 5–9",
+      "number_vi": "Các Luật số 5–9",
+      "target": "law",
+      "parent_id": "law-projects",
+      "title_ru": "Принят пакет органических законов № 5–9 Королевства Тарвия",
+      "title_vi": "Ban hành gói Luật cơ bản số 5–9 của Vương quốc Tarvia",
+      "text_ru": "Вступили в силу Законы «О Королевских проектах и предпринимательстве» (№ 5), «О защите имени, репутации и цифровых активов Короны» (№ 6), «Об образовании и двуязычной среде» (№ 7), «О мирном урегулировании споров и Королевском арбитраже» (№ 8) и «О семье, браке и защите детства» (№ 9).",
+      "text_vi": "Chính thức có hiệu lực các Luật về Dự án Hoàng gia (số 5), Bảo vệ Danh tiếng & Tài sản số (số 6), Giáo dục & Song ngữ (số 7), Trọng tài Hoàng gia (số 8) và Gia đình & Bảo vệ Trẻ em (số 9)."
+    },
+    {
+      "id": "upd-2026-12-02-law4",
+      "date": "2026-12-02",
+      "number": "Закон № 4",
+      "number_vi": "Luật số 4",
+      "target": "law",
+      "parent_id": "law-publications",
+      "title_ru": "Принят Закон «Об официальных публикациях и двуязычии»",
+      "title_vi": "Ban hành Luật về Công bố Chính thức và Song ngữ",
+      "text_ru": "Официальный портал Королевства закреплён в качестве единственного публичного источника правовых актов; установлены правила публикации значимых указов и приоритет русского оригинала при двуязычной публикации.",
+      "text_vi": "Xác lập cổng thông tin điện tử là nguồn công bố chính thức duy nhất và quy định nguyên tắc song ngữ Nga–Việt."
+    },
+    {
+      "id": "upd-2026-12-02-law3",
+      "date": "2026-12-02",
+      "number": "Закон № 3",
+      "number_vi": "Luật số 3",
+      "target": "law",
+      "parent_id": "law-symbols",
+      "title_ru": "Принят Закон «О государственной символике и разграничении гербов»",
+      "title_vi": "Ban hành Luật về Quốc huy, Quốc kỳ và Phân định Huy hiệu",
+      "text_ru": "Закреплены правила применения полного флага и упрощённого триколора, разграничены Государственный герб и фамильный Герб Династии Гришаниных, а также утверждены официальная печать Канцелярии и факсимиле подписи Монарха.",
+      "text_vi": "Quy định việc sử dụng Quốc kỳ, phân định Quốc huy với Gia huy Hoàng tộc Grishanin và xác nhận con dấu, chữ ký kỹ thuật số."
+    },
+    {
       "id": "upd-2026-11-30",
       "date": "2026-11-30",
-      "number": "Поправка № 2026-02",
-      "number_vi": "Sửa đổi số 2026-02",
+      "number": "Поправка к Закону № 1",
+      "number_vi": "Sửa đổi Luật số 1",
       "target": "law",
       "parent_id": "law-citizenship",
       "title_ru": "Утверждён единый формат паспортов NNNN.XX.CCYY",
       "title_vi": "Phê duyệt định dạng mã số hộ chiếu NNNN.XX.CCYY",
-      "text_ru": "В Раздел II (Закон «О гражданстве») введена единая десятизначная нумерация паспортов серий TRV и J-TRV с постоянными кодами категорий 01/11/21/02 и семью основаниями выдачи (01–07).",
-      "text_vi": "Phần II (Luật Quốc tịch) chính thức áp dụng hệ thống mã số hộ chiếu 10 chữ số NNNN.XX.CCYY với các mã phân loại 01/11/21/02 và căn cứ cấp 01–07."
+      "text_ru": "В Закон № 1 «О гражданстве» введена единая десятизначная нумерация паспортов серий TRV и J-TRV с постоянными кодами категорий 01/11/21/02 и семью основаниями выдачи (01–07).",
+      "text_vi": "Luật Quốc tịch áp dụng hệ thống mã số hộ chiếu 10 chữ số NNNN.XX.CCYY với các mã phân loại 01/11/21/02 và căn cứ cấp 01–07."
     },
     {
       "id": "upd-2026-03-03",
       "date": "2026-03-03",
-      "number": "Акт № 2026-01",
-      "number_vi": "Văn bản số 2026-01",
+      "number": "Акт № 1",
+      "number_vi": "Văn bản số 1",
       "target": "constitution",
       "parent_id": "const-ch1",
-      "title_ru": "Принятие Свода законов Суверенного Королевства Тарвия",
-      "title_vi": "Ban hành Bộ luật Vương quốc Có chủ quyền Tarvia",
-      "text_ru": "Утверждена единая консолидированная редакция Конституции, Законов «О гражданстве» и «Об экономике», Идеологического Манифеста, Присяг и системы СКИТ.",
-      "text_vi": "Thông qua bản hợp nhất Hiến pháp, Luật Quốc tịch, Luật Kinh tế, Tuyên ngôn Tư tưởng, Lời thề và hệ thống SKIT."
+      "title_ru": "Принятие Конституции и базового Свода законов Тарвии",
+      "title_vi": "Ban hành Hiến pháp và Bộ luật Cơ bản Vương quốc Tarvia",
+      "text_ru": "Утверждены Конституция Королевства, Закон № 1 «О гражданстве», Закон № 2 «Об экономике и финансовой системе», Идеологический Манифест и Торжественная Присяга.",
+      "text_vi": "Thông qua Hiến pháp, Luật Quốc tịch, Luật Kinh tế, Tuyên ngôn Tư tưởng và Lời thề Công dân."
     }
   ]
 }
