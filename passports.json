@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "updated_at": "2026-12-02"
+  },
+  "passports": [
+    {
+      "number": "0001.01.0126",
+      "series": "TRV",
+      "status": "valid",
+      "photo": "photo_0001.jpg",
+      "full_name_ru": "Гришанин Михаил Сергеевич",
+      "full_name_vi": "Grishanin Mikhail Sergeevich",
+      "title_ru": "Его Величество Король Михаил I",
+      "title_vi": "Đức Vua Mikhail I",
+      "dob": "05.12.1997",
+      "gender_ru": "Мужской",
+      "gender_vi": "Nam",
+      "birthplace_ru": "Москва, РФ",
+      "birthplace_vi": "Moscow, Liên bang Nga",
+      "issue_date": "29.11.2026",
+      "authority_ru": "Королевская канцелярия",
+      "authority_vi": "Văn phòng Hoàng gia",
+      "category_code": "01",
+      "category_ru": "Прямая Королевская Семья",
+      "category_vi": "Hoàng gia trực hệ",
+      "ground_code": "01",
+      "ground_ru": "Принадлежность к Королевскому Дому (Монарх-Основатель)",
+      "ground_vi": "Thành viên Hoàng tộc (Quốc vương sáng lập)",
+      "marital_ru": "Женат — Её Величество Королева Ань",
+      "marital_vi": "Đã kết hôn — Hoàng hậu Anh",
+      "spouse_number": "",
+      "children": [
+        {
+          "name_ru": "Гришанина Майя Михайловна",
+          "name_vi": "Grishanina Maya Mikhailovna",
+          "series": "J-TRV",
+          "number": "0003.01.0126"
+        }
+      ]
+    },
+    {
+      "number": "0003.01.0126",
+      "series": "J-TRV",
+      "status": "valid",
+      "photo": "photo_0003.jpg",
+      "full_name_ru": "Гришанина Майя Михайловна",
+      "full_name_vi": "Grishanina Maya Mikhailovna",
+      "title_ru": "Её Высочество Наследная Принцесса Майя",
+      "title_vi": "Công chúa Kế vị Maya",
+      "dob": "22.03.2025",
+      "gender_ru": "Женский",
+      "gender_vi": "Nữ",
+      "birthplace_ru": "Москва, РФ",
+      "birthplace_vi": "Moscow, Liên bang Nga",
+      "issue_date": "29.11.2026",
+      "authority_ru": "Королевская канцелярия",
+      "authority_vi": "Văn phòng Hoàng gia",
+      "category_code": "01",
+      "category_ru": "Прямая Королевская Семья",
+      "category_vi": "Hoàng gia trực hệ",
+      "ground_code": "01",
+      "ground_ru": "Принадлежность к Королевскому Дому",
+      "ground_vi": "Thành viên Hoàng tộc",
+      "marital_ru": "",
+      "marital_vi": "",
+      "spouse_number": "",
+      "parents": [
+        {
+          "name_ru": "Гришанин Михаил Сергеевич",
+          "name_vi": "Grishanin Mikhail Sergeevich",
+          "series": "TRV",
+          "number": "0001.01.0126"
+        }
+      ],
+      "children": []
+    }
+  ]
+}

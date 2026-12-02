@@ -33,6 +33,72 @@
         }
       }
     };
+
+    // Live Tarvia Time (UTC+7) + Moscow (UTC+3) + VI-only Vietnamese Lunar Calendar + Next Holiday Countdown
+    const TARVIA_HOLIDAYS = [
+      { m: 1, d: 1, ru: 'Новый год', vi: 'Tết Dương lịch' },
+      { m: 1, d: 7, ru: 'Рождество Христово', vi: 'Giáng sinh Chính thống' },
+      { m: 3, d: 3, ru: 'День Основания Тарвии', vi: 'Ngày Thành lập Tarvia' },
+      { m: 7, d: 8, ru: 'День семьи и верности', vi: 'Ngày Gia đình Hoàng gia' },
+      { m: 12, d: 5, ru: 'День Короля', vi: 'Ngày Quốc vương' }
+    ];
+
+    function updateTarviaClock() {
+      const now = new Date();
+      const tClock = document.getElementById('tarviaClock');
+      const mClock = document.getElementById('moscowClock');
+      const tDate = document.getElementById('tarviaDate');
+      const lunarWrap = document.getElementById('tarviaLunarWrap');
+      const lunarEl = document.getElementById('tarviaLunar');
+      const holEl = document.getElementById('nextHolidayVal');
+      if (!tClock) return;
+
+      try {
+        tClock.textContent = new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', second: '2-digit'
+        }).format(now);
+        mClock.textContent = new Intl.DateTimeFormat('ru-RU', {
+          timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit'
+        }).format(now);
+        tDate.textContent = new Intl.DateTimeFormat(currentLang === 'vi' ? 'vi-VN' : 'ru-RU', {
+          timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric'
+        }).format(now);
+
+        // Show Vietnamese Lunar Calendar ONLY when currentLang === 'vi'
+        if (currentLang === 'vi') {
+          const lunarStr = new Intl.DateTimeFormat('vi-VN-u-ca-chinese', {
+            timeZone: 'Asia/Ho_Chi_Minh', day: 'numeric', month: 'numeric'
+          }).format(now);
+          lunarEl.textContent = 'Âm lịch: ' + lunarStr;
+          lunarWrap.classList.remove('hidden');
+        } else {
+          lunarWrap.classList.add('hidden');
+        }
+
+        // Next holiday countdown based on UTC+7 date
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(now).split('-').map(Number);
+        const todayUTC = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        let best = null;
+        for (const h of TARVIA_HOLIDAYS) {
+          let target = Date.UTC(parts[0], h.m - 1, h.d);
+          if (target < todayUTC) target = Date.UTC(parts[0] + 1, h.m - 1, h.d);
+          const diff = Math.round((target - todayUTC) / 86400000);
+          if (!best || diff < best.diff) best = { diff, h };
+        }
+        if (best) {
+          const hName = currentLang === 'vi' ? best.h.vi : best.h.ru;
+          if (best.diff === 0) {
+            holEl.textContent = currentLang === 'vi' ? `${hName} (Hôm nay!)` : `${hName} (Сегодня!)`;
+          } else {
+            holEl.textContent = currentLang === 'vi' ? `${hName} (còn ${best.diff} ngày)` : `${hName} (через ${best.diff} дн.)`;
+          }
+        }
+      } catch (e) {}
+    }
+    updateTarviaClock();
+    setInterval(updateTarviaClock, 1000);
   </script>
   <style>
     body {
@@ -111,6 +177,7 @@
         <a href="#citizenship" class="hover:text-white transition-colors" data-i18n="nav_citizenship">Гражданство</a>
         <a href="#holidays" class="hover:text-white transition-colors" data-i18n="nav_holidays">Традиции</a>
         <a href="laws.html" class="text-amber-300 hover:text-amber-200 transition-colors" data-i18n="nav_laws">Законы и указы</a>
+        <a href="verify.html" class="hover:text-white transition-colors" data-i18n="nav_verify">Проверка паспорта</a>
       </nav>
 
       <div class="flex items-center gap-2.5">
@@ -136,6 +203,7 @@
       <a href="#citizenship" class="block py-1.5 hover:text-amber-300" data-i18n="nav_citizenship">Гражданство</a>
       <a href="#holidays" class="block py-1.5 hover:text-amber-300" data-i18n="nav_holidays">Традиции</a>
       <a href="laws.html" class="block py-1.5 text-amber-300 hover:text-amber-200" data-i18n="nav_laws">Законы и указы</a>
+      <a href="verify.html" class="block py-1.5 hover:text-amber-300" data-i18n="nav_verify">Проверка паспорта</a>
     </div>
   </header>
 
@@ -198,6 +266,34 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Live Tarvia Time & Holiday Widget -->
+  <section id="tarviaTimeWidget" class="bg-[#060C1B] border-b border-white/10 py-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-400" data-i18n="time_label">Время Тарвии (UTC+7):</span>
+          <span id="tarviaClock" class="font-mono font-semibold text-white text-sm sm:text-base">--:--:--</span>
+        </div>
+        <div class="text-slate-400">
+          <span id="tarviaDate">--.--.----</span>
+          <span id="tarviaLunarWrap" class="hidden ml-2 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[11px] font-medium">
+            <span id="tarviaLunar"></span>
+          </span>
+        </div>
+        <div class="hidden md:block text-slate-500 text-xs">
+          <span data-i18n="time_msk">Москва (UTC+3):</span> <span id="moscowClock" class="font-mono text-slate-300">--:--</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 bg-white/[0.04] border border-tarvia-gold/30 rounded-lg px-3 py-1.5">
+        <span class="text-slate-400 text-xs" data-i18n="next_holiday_lbl">Ближайший праздник:</span>
+        <span id="nextHolidayVal" class="font-semibold text-amber-300 text-xs">...</span>
       </div>
     </div>
   </section>
@@ -611,10 +707,26 @@
           </blockquote>
         </div>
       </div>
+
+      <a href="verify.html" class="mt-8 glass-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-tarvia-gold/35 hover:border-tarvia-gold/75 group">
+        <div class="space-y-1">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300" data-i18n="verify_kicker">Государственный реестр</span>
+          <h3 class="text-lg sm:text-xl font-semibold text-white group-hover:text-amber-200 transition-colors" data-i18n="verify_title">
+            Проверить паспорт Тарвии по номеру
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300" data-i18n="verify_desc">
+            Мгновенная проверка подлинности и статуса паспортов серий TRV и J-TRV (формат NNNN.XX.CCYY).
+          </p>
+        </div>
+        <span class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#050914] font-semibold text-xs sm:text-sm group-hover:bg-[#e5c14f] transition-colors" data-i18n="verify_btn">
+          Проверить паспорт →
+        </span>
+      </a>
     </div>
   </section>
 
-  <!-- State Holidays -->
+
+
   <section id="holidays" class="py-16 sm:py-20 bg-[#070D1D]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="max-w-2xl">
@@ -685,6 +797,14 @@
         nav_citizenship: 'Гражданство',
         nav_holidays: 'Традиции',
         nav_laws: 'Законы и указы',
+        nav_verify: 'Проверка паспорта',
+        time_label: 'Время Тарвии (UTC+7):',
+        time_msk: 'Москва (UTC+3):',
+        next_holiday_lbl: 'Ближайший праздник:',
+        verify_kicker: 'Государственный реестр',
+        verify_title: 'Проверить паспорт Тарвии по номеру',
+        verify_desc: 'Мгновенная проверка подлинности и статуса паспортов серий TRV и J-TRV (формат NNNN.XX.CCYY).',
+        verify_btn: 'Проверить паспорт →',
         hero_founded: 'Основано 3 марта 2026 года',
         hero_title_prefix: 'Суверенное Королевство',
         hero_title_name: 'Тарвия',
@@ -849,6 +969,14 @@
         nav_citizenship: 'Quốc tịch',
         nav_holidays: 'Truyền thống',
         nav_laws: 'Luật & Sắc lệnh',
+        nav_verify: 'Xác minh hộ chiếu',
+        time_label: 'Giờ Tarvia (UTC+7):',
+        time_msk: 'Moscow (UTC+3):',
+        next_holiday_lbl: 'Ngày lễ sắp tới:',
+        verify_kicker: 'Sổ đăng ký Quốc gia',
+        verify_title: 'Xác minh hộ chiếu Tarvia theo mã số',
+        verify_desc: 'Kiểm tra trực tiếp tính hợp lệ và trạng thái của hộ chiếu dòng TRV và J-TRV (định dạng NNNN.XX.CCYY).',
+        verify_btn: 'Kiểm tra hộ chiếu →',
         hero_founded: 'Thành lập ngày 3 tháng 3 năm 2026',
         hero_title_prefix: 'Vương quốc Chủ quyền',
         hero_title_name: 'Tarvia',
@@ -1092,6 +1220,10 @@
       document.querySelectorAll('a[href^="laws.html"]').forEach(a => {
         a.href = lang === 'vi' ? 'laws.html?lang=vi' : 'laws.html';
       });
+      document.querySelectorAll('a[href^="verify.html"]').forEach(a => {
+        a.href = lang === 'vi' ? 'verify.html?lang=vi' : 'verify.html';
+      });
+      if (typeof updateTarviaClock === 'function') updateTarviaClock();
       updateCalc();
     }
 
