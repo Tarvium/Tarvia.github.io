@@ -71,6 +71,7 @@
       </a>
 
       <div class="flex items-center gap-2.5">
+        <a href="stars.html" class="hidden md:inline-flex px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-amber-200 transition-colors">★ Звёздная карта</a>
         <a href="laws.html" id="lawsNavLink" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-amber-300 transition-colors" data-i18n="nav_laws">
           Законы и указы
         </a>
@@ -116,6 +117,11 @@
   <footer class="border-t border-white/10 bg-[#050914] py-8 text-center text-xs text-slate-400">
     <div class="max-w-5xl mx-auto px-4" data-i18n="footer_text">
       © Суверенное Королевство Тарвия • Официальный реестр документов
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-4 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span id="legalCopyLine">© 2026 Королевство Тарвия · Михаил Гришанин. Все права на тексты, символику и дизайн защищены.</span>
+      <button id="openLegalModal" type="button" class="text-slate-400 hover:text-[#D4AF37] underline underline-offset-4 transition-colors">Официальные ресурсы и правовой статус</button>
     </div>
   </footer>
 
@@ -355,6 +361,57 @@
         document.getElementById('resultArea').innerHTML =
           `<div class="glass-card rounded-2xl p-6 text-sm text-amber-200">${esc(UI[state.lang].load_err)}</div>`;
       });
+  </script>
+
+  <!-- Official Resources & Legal Notice Modal -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="max-w-lg w-full rounded-2xl border border-[#D4AF37]/40 bg-[#0B1328] p-6 text-left shadow-2xl relative">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <h3 id="legalModalTitle" class="font-serif text-xl font-bold text-white">Официальные ресурсы и защита имени</h3>
+        <button id="legalModalClose" type="button" aria-label="Закрыть" class="text-slate-400 hover:text-white text-xl leading-none px-1">×</button>
+      </div>
+      <p id="legalModalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Единственным официальным публичным ресурсом Суверенного Королевства Тарвия является портал <span class="text-[#D4AF37] font-mono">tarvium.github.io/Tarvia.github.io</span>. Все авторские права на тексты актов, символику, дизайн и материалы сайта принадлежат Михаилу Гришанину. Любые сторонние страницы, каналы и коммерческие предложения от имени Тарвии, не подтверждённые на этом сайте, не имеют отношения к Королевству.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button id="legalModalOk" type="button" class="px-4 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E2C04F] text-[#050914] text-xs font-semibold transition">Понятно</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var modal = document.getElementById('legalModal');
+      var openBtn = document.getElementById('openLegalModal');
+      var closeBtn = document.getElementById('legalModalClose');
+      var okBtn = document.getElementById('legalModalOk');
+      if (!modal || !openBtn) return;
+      function syncLegalLang() {
+        var vi = (document.documentElement.lang === 'vi');
+        var copyEl = document.getElementById('legalCopyLine');
+        var btnEl = document.getElementById('openLegalModal');
+        var titleEl = document.getElementById('legalModalTitle');
+        var bodyEl = document.getElementById('legalModalBody');
+        if (copyEl) copyEl.textContent = vi
+          ? '© 2026 Vương quốc Tarvia · Mikhail Grishanin. Bảo lưu mọi quyền đối với văn bản, biểu trưng và thiết kế.'
+          : '© 2026 Королевство Тарвия · Михаил Гришанин. Все права на тексты, символику и дизайн защищены.';
+        if (btnEl) btnEl.textContent = vi
+          ? 'Kênh chính thức & Pháp lý'
+          : 'Официальные ресурсы и правовой статус';
+        if (titleEl) titleEl.textContent = vi
+          ? 'Kênh chính thức & Bảo vệ danh nghĩa'
+          : 'Официальные ресурсы и защита имени';
+        if (bodyEl) bodyEl.innerHTML = vi
+          ? 'Trang web công khai chính thức duy nhất của Vương quốc Tarvia là <span class="text-[#D4AF37] font-mono">tarvium.github.io/Tarvia.github.io</span>. Mọi quyền tác giả đối với văn bản, biểu trưng, thiết kế và tài liệu trên trang thuộc về Mikhail Grishanin. Mọi trang, kênh hoặc hoạt động thương mại bên ngoài mang danh nghĩa Tarvia mà không được xác nhận tại đây đều không thuộc Vương quốc.'
+          : 'Единственным официальным публичным ресурсом Суверенного Королевства Тарвия является портал <span class="text-[#D4AF37] font-mono">tarvium.github.io/Tarvia.github.io</span>. Все авторские права на тексты актов, символику, дизайн и материалы сайта принадлежат Михаилу Гришанину. Любые сторонние страницы, каналы и коммерческие предложения от имени Тарвии, не подтверждённые на этом сайте, не имеют отношения к Королевству.';
+        if (okBtn) okBtn.textContent = vi ? 'Đã hiểu' : 'Понятно';
+      }
+      openBtn.addEventListener('click', function(){ syncLegalLang(); modal.classList.remove('hidden'); });
+      closeBtn.addEventListener('click', function(){ modal.classList.add('hidden'); });
+      okBtn.addEventListener('click', function(){ modal.classList.add('hidden'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.add('hidden'); });
+      new MutationObserver(syncLegalLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      window.addEventListener('load', syncLegalLang);
+    })();
   </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-02"
+    "updated_at": "2026-12-08"
   },
   "constitution": [
     {
@@ -380,20 +380,114 @@
       "code_vi": "Luật số 10",
       "title_ru": "Закон «О цифровом резидентстве (e-Residency) и режиме цифровой изоляции»",
       "title_vi": "Luật về Cư trú Kỹ thuật số (e-Residency) và Chế độ Cách ly Kỹ thuật số",
-      "summary_ru": "Электронная виза E-TRV для ведения бизнеса в Тарвии без гражданства; 4-ступенчатая шкала санкций и режим цифровой изоляции (ограничение прав по номеру паспорта).",
-      "summary_vi": "Thị thực điện tử E-TRV để kinh doanh tại Tarvia không cần quốc tịch; thang chế tài 4 cấp và chế độ cách ly kỹ thuật số theo mã số hộ chiếu.",
+      "summary_ru": "Электронная виза E-TRV для ведения бизнеса без гражданства; 4-ступенчатая шкала санкций и детализированный 3-ступенчатый режим цифровой изоляции со сроками, 72-часовым правом на объяснения и экстренной 24-часовой блокировкой Кибергвардии.",
+      "summary_vi": "Thị thực điện tử E-TRV cho hoạt động kinh doanh không cần quốc tịch; thang chế tài 4 cấp và chế độ cách ly kỹ thuật số 3 mức độ kèm thời hạn, quyền giải trình trong 72 giờ và cơ chế chặn khẩn cấp 24 giờ của Lực lượng An ninh mạng.",
       "articles": [
         {
           "num_ru": "Статья 1. Цифровое резидентство (Электронная виза серии E-TRV)",
           "num_vi": "Điều 1. Cư trú kỹ thuật số (Thị thực điện tử E-TRV)",
-          "text_ru": "Лица без гражданства Тарвии могут получить статус Цифрового резидента (виза серии E-TRV) для ведения бизнеса в экосистеме Тарвии и расчётов в Солидах (TSD) без приобретения гражданства, паспорта TRV и политических прав. Статус отзывается Указом Короля.",
-          "text_vi": "Người không có quốc tịch Tarvia có thể nhận tư cách Cư dân Kỹ thuật số (E-TRV) để kinh doanh và giao dịch bằng Solid (TSD) mà không có hộ chiếu TRV hay quyền chính trị."
+          "text_ru": "Лица без гражданства Тарвии вправе получить статус Цифрового резидента (виза серии E-TRV) для ведения предпринимательской деятельности в экосистеме Тарвии и расчётов в Солидах (TSD) без приобретения гражданства, паспорта TRV и политических прав. Статус может быть отозван в любой момент Указом Короля.",
+          "text_vi": "Người không có quốc tịch Tarvia có thể nhận tư cách Cư dân Kỹ thuật số (E-TRV) để kinh doanh và giao dịch bằng Solid (TSD) mà không có hộ chiếu TRV hay quyền chính trị. Tư cách này có thể bị thu hồi bất cứ lúc nào theo Sắc lệnh của Quốc vương."
         },
         {
-          "num_ru": "Статьи 2–4. Шкала санкций и режим цифровой изоляции",
-          "num_vi": "Điều 2–4. Thang chế tài và chế độ cách ly kỹ thuật số",
-          "text_ru": "Установлена шкала мер: предупреждение → штраф в Солидах (TSD) → режим цифровой изоляции (статус паспорта «ОГРАНИЧЕН» в Реестре с запретом на бизнес, делопроизводство, оформление документов и участие на площадках Королевства) → лишение гражданства (статус «АННУЛИРОВАН») или отзыв визы E-TRV.",
-          "text_vi": "Thang xử phạt gồm: cảnh cáo → phạt bằng Solid (TSD) → chế độ cách ly kỹ thuật số (hộ chiếu mang trạng thái «HẠN CHẾ», cấm kinh doanh, làm thủ tục hành chính và tham gia diễn đàn) → tước quốc tịch («HỦY BỎ») hoặc thu hồi thị thực E-TRV."
+          "num_ru": "Статья 2. Шкала мер ответственности в Королевстве",
+          "num_vi": "Điều 2. Thang chế tài tại Vương quốc",
+          "text_ru": "За нарушение законов Тарвии применяются меры ответственности: официальное предупреждение → денежный штраф в Солидах (TSD) → режим цифровой изоляции (временное или бессрочное ограничение прав) → лишение гражданства (аннулирование паспорта) либо отзыв электронной визы E-TRV.",
+          "text_vi": "Thang xử phạt gồm: cảnh cáo chính thức → phạt tiền bằng Solid (TSD) → chế độ cách ly kỹ thuật số (hạn chế quyền có thời hạn hoặc vô thời hạn) → tước quốc tịch (hủy hộ chiếu) hoặc thu hồi thị thực điện tử E-TRV."
+        },
+        {
+          "num_ru": "Статья 3. Виды (ступени) режима цифровой изоляции",
+          "num_vi": "Điều 3. Các cấp độ của chế độ cách ly kỹ thuật số",
+          "text_ru": "I ступень (Частичная): запрет публикаций и выступлений на официальных ресурсах Королевства при сохранении делопроизводства и частной деятельности. II ступень (Деловая): включает I ступень + запрет на бизнес в экосистеме Тарвии, участие в Королевских проектах, получение помощи из Королевского фонда (Закон № 12) и новые лицензии. III ступень (Полная / карантин статуса): включает I–II ступени + приостановка делопроизводства в Канцелярии (кроме ходатайства о снятии изоляции), блокировка закрытых сервисов и публичный статус «ОГРАНИЧЕН» в Реестре; выход из гражданства возможен лишь после погашения обязательств (ст. 10 Закона № 1). Изоляция не конфискует личные активы (Закон № 11) и не освобождает от долгов, налогов и штрафов — переводы в TSD на их погашение разрешены на любой ступени.",
+          "text_vi": "Cấp I (Một phần): cấm đăng bài và phát biểu trên các nền tảng chính thức của Vương quốc nhưng vẫn giữ quyền làm thủ tục hành chính và hoạt động cá nhân. Cấp II (Kinh doanh): bao gồm Cấp I + cấm kinh doanh trong hệ sinh thái Tarvia, tham gia Dự án Hoàng gia, nhận hỗ trợ từ Quỹ Hoàng gia (Luật số 12) và cấp phép mới. Cấp III (Toàn phần / cách ly tư cách): bao gồm Cấp I–II + tạm đình chỉ thủ tục tại Văn phòng Hoàng gia (trừ đơn xin gỡ cách ly), chặn dịch vụ nội bộ và hiển thị công khai trạng thái «HẠN CHẾ» trong Sổ đăng ký; chỉ được thôi quốc tịch sau khi hoàn tất mọi nghĩa vụ (Điều 10 Luật số 1). Cách ly không tịch thu tài sản cá nhân (Luật số 11) và không miễn trừ nợ, thuế hay tiền phạt — giao dịch bằng TSD để thanh toán các nghĩa vụ này vẫn được phép ở mọi cấp độ."
+        },
+        {
+          "num_ru": "Статья 4. Основания применения и особенности для E-TRV",
+          "num_vi": "Điều 4. Căn cứ áp dụng và quy định riêng cho E-TRV",
+          "text_ru": "I ступень — нарушение правил площадок, недостоверные сведения, неуважение к подданным, игнорирование предупреждения. II ступень — неисполнение решения Королевского арбитража (Закон № 8), невозврат помощи или нецелевая трата гранта (Закон № 12), неуплата внутренних налогов (Закон № 2), незаконное использование бренда Тарвии (Законы № 5–6). III ступень — взлом, хищение, шантаж, крупный плагиат (Законы № 6, 11), самовольное представительство, обход изоляции I–II ступени, прямой ущерб безопасности и репутации Тарвии. Для держателей E-TRV вместо III ступени может применяться немедленный отзыв визы с запретом повторного получения от 1 года или бессрочно.",
+          "text_vi": "Cấp I: vi phạm quy tắc diễn đàn, phát tán thông tin sai sự thật, thiếu tôn trọng công dân hoặc phớt lờ cảnh cáo. Cấp II: không thi hành phán quyết Trọng tài Hoàng gia (Luật số 8), không hoàn trả khoản hỗ trợ hoặc dùng sai mục đích tài trợ (Luật số 12), trốn thuế nội bộ (Luật số 2), sử dụng trái phép thương hiệu Tarvia (Luật số 5–6). Cấp III: xâm nhập, chiếm đoạt, tống tiền, đạo nhái quy mô lớn (Luật số 6, 11), tự ý đại diện Vương quốc, lách chế độ cách ly Cấp I–II hoặc gây tổn hại trực tiếp đến an ninh và uy tín Tarvia. Đối với người giữ E-TRV, thay cho Cấp III có thể thu hồi thị thực ngay lập tức kèm lệnh cấm cấp lại từ 1 năm đến vô thời hạn."
+        },
+        {
+          "num_ru": "Статья 5. Сроки действия",
+          "num_vi": "Điều 5. Thời hạn áp dụng",
+          "text_ru": "Срок исчисляется со дня подписания Указа Короля: I ступень — от 7 до 30 суток (при повторе — до 90 суток); II ступень — от 30 суток до 6 месяцев либо до полного устранения нарушения; III ступень — от 3 месяцев до 1 года, до устранения нарушения либо бессрочно (до особого Указа Короля).",
+          "text_vi": "Thời hạn tính từ ngày Quốc vương ký Sắc lệnh: Cấp I từ 7 đến 30 ngày (tái phạm đến 90 ngày); Cấp II từ 30 ngày đến 6 tháng hoặc cho đến khi khắc phục hoàn toàn vi phạm; Cấp III từ 3 tháng đến 1 năm, cho đến khi khắc phục hoặc vô thời hạn cho tới khi có Sắc lệnh riêng của Quốc vương."
+        },
+        {
+          "num_ru": "Статья 6. Порядок введения, экстренная блокировка и исполнение",
+          "num_vi": "Điều 6. Trình tự áp dụng, chặn khẩn cấp và thi hành",
+          "text_ru": "Изоляция вводится личным Указом Короля. До введения II или III ступени лицу даётся 72 часа (3 суток) на объяснения (кроме экстренных случаев). При прямой угрозе взлома или мошенничества Кибергвардия вправе применить экстренную временную блокировку до 24 часов с немедленным докладом Королю (без Указа за 24 часа она снимается автоматически). I–II ступени фиксируются во внутреннем реестре Канцелярии, III ступень — публично («ОГРАНИЧЕН»). Попытка обхода через подставных лиц или новые аккаунты ведёт к ужесточению ступени или лишению гражданства. К несовершеннолетним (J-TRV) изоляция применяется исключительно с приоритетом предупреждения и уведомлением родителей.",
+          "text_vi": "Chế độ cách ly được ban hành bằng Sắc lệnh cá nhân của Quốc vương. Trước khi áp dụng Cấp II hoặc III, đương sự có 72 giờ (3 ngày) để giải trình (trừ trường hợp khẩn cấp). Khi có nguy cơ tấn công hoặc lừa đảo trực tiếp, Lực lượng An ninh mạng có quyền chặn tạm thời tối đa 24 giờ và báo cáo ngay lên Quốc vương (tự động gỡ bỏ sau 24 giờ nếu không có Sắc lệnh phê chuẩn). Cấp I–II được lưu nội bộ; Cấp III hiển thị công khai («HẠN CHẾ»). Hành vi lách lệnh qua người trung gian hoặc tài khoản mới sẽ bị nâng cấp độ xử phạt hoặc tước quốc tịch. Đối với công dân vị thành niên (J-TRV), ưu tiên cảnh cáo và bắt buộc thông báo cho phụ huynh."
+        },
+        {
+          "num_ru": "Статья 7. Снятие ограничений, реабилитация и аннулирование",
+          "num_vi": "Điều 7. Gỡ bỏ hạn chế, phục hồi và hủy tư cách",
+          "text_ru": "Изоляция прекращается автоматически по истечении срока (при отсутствии неисполненных обязательств) либо досрочно Указом Короля по прошению лица с подтверждением устранения нарушения. После снятия восстанавливается полный статус «ДЕЙСТВИТЕЛЕН» без публичной отметки о прошлой изоляции. При лишении гражданства по ст. 11 Закона № 1 устанавливается статус «АННУЛИРОВАН».",
+          "text_vi": "Cách ly tự động chấm dứt khi hết hạn (nếu không còn nghĩa vụ tồn đọng) hoặc sớm hơn theo Sắc lệnh của Quốc vương sau khi đương sự nộp đơn kèm bằng chứng khắc phục. Khi gỡ bỏ, hộ chiếu khôi phục trạng thái «CÒN HIỆU LỰC» mà không lưu vết công khai. Khi bị tước quốc tịch theo Điều 11 Luật số 1, trạng thái chuyển thành «HỦY BỎ»."
+        }
+      ]
+    },
+    {
+      "id": "law-digital-assets",
+      "code_ru": "Закон № 11",
+      "code_vi": "Luật số 11",
+      "title_ru": "Закон «О цифровых активах и цифровой собственности граждан»",
+      "title_vi": "Luật về Tài sản số và Quyền sở hữu Kỹ thuật số của Công dân",
+      "summary_ru": "Приравнивание частных цифровых активов (домены, код, аккаунты, контент, балансы в TSD и токены, ключи) к материальной собственности, гарантия неприкосновенности, налоги 0%/5% и цифровое завещание.",
+      "summary_vi": "Công nhận tài sản số cá nhân (tên miền, mã nguồn, tài khoản, nội dung, số dư TSD và token, khóa truy cập) ngang bằng tài sản vật chất; bảo vệ quyền bất khả xâm phạm, thuế 0%/5% và di chúc số.",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–2. Понятие цифровых активов и статус собственности",
+          "num_vi": "Điều 1–2. Khái niệm tài sản số và địa vị pháp lý sở hữu",
+          "text_ru": "Закон регулирует частные цифровые активы граждан (TRV, J-TRV) и цифровых резидентов (E-TRV), не затрагивая активы Короны (Закон № 6) и Казну Династии (Закон № 2). К цифровым активам относятся: инфраструктура и код (домены, сайты, серверы, репозитории, базы данных), аккаунты и медиа-ресурсы, цифровой контент и разработки, цифровые финансовые активы (включая Солид TSD и токены), а также криптографические ключи и лицензии. Они полностью приравниваются к материальной частной собственности с презумпцией законности владения за держателем технического контроля.",
+          "text_vi": "Luật điều chỉnh tài sản số cá nhân của công dân (TRV, J-TRV) và cư dân số (E-TRV), tách biệt với tài sản Hoàng gia (Luật số 6) và Ngân khố Hoàng tộc (Luật số 2). Tài sản số bao gồm: hạ tầng và mã nguồn (tên miền, trang web, máy chủ, kho mã, cơ sở dữ liệu), tài khoản và kênh truyền thông, nội dung sáng tạo, tài sản tài chính số (gồm đồng Solid TSD và các token), cùng khóa mã hóa và giấy phép điện tử. Tài sản số được công nhận ngang bằng tài sản vật chất với nguyên tắc suy đoán quyền sở hữu thuộc về người nắm quyền kiểm soát kỹ thuật hợp pháp."
+        },
+        {
+          "num_ru": "Статья 3. Неприкосновенность и пределы ограничений",
+          "num_vi": "Điều 3. Quyền bất khả xâm phạm và giới hạn hạn chế",
+          "text_ru": "Произвольная блокировка, изъятие или требование раскрыть пароли, приватные ключи, код или базы данных запрещены без индивидуального Королевского финансового ордера либо прямого Указа Короля (ст. 18 Закона № 2). Режим цифровой изоляции (Закон № 10) не влечёт конфискации личных активов (кроме возмещения доказанного ущерба по решению Короля); последствия лишения гражданства для связанных с паспортом активов регулируются ст. 11 Закона № 1.",
+          "text_vi": "Nghiêm cấm phong tỏa, tịch thu tùy tiện hoặc yêu cầu tiết lộ mật khẩu, khóa riêng tư, mã nguồn hay cơ sở dữ liệu nếu không có Lệnh tài chính Hoàng gia riêng biệt hoặc Sắc lệnh trực tiếp của Quốc vương (Điều 18 Luật số 2). Chế độ cách ly kỹ thuật số (Luật số 10) không dẫn tới tịch thu tài sản cá nhân (trừ trường hợp bồi thường thiệt hại đã chứng minh theo phán quyết của Quốc vương)."
+        },
+        {
+          "num_ru": "Статья 4. Сделки, налоги и активы несовершеннолетних",
+          "num_vi": "Điều 4. Giao dịch, thuế và tài sản của người vị thành niên",
+          "text_ru": "Сделки с цифровыми активами совершаются свободно в Солидах (TSD) или валютах резервной корзины (RUB, USD, EUR); электронная переписка или подтверждённый перевод признаются достаточным доказательством сделки. Налогообложение — строго по Закону № 2 (0% внешние / 5% внутренние доходы, без доп. сборов). Несовершеннолетние (J-TRV) вправе владеть созданными ими проектами и целевыми накоплениями под управлением родителей до 18 лет с учётом указов Монарха о TSD (ст. 6-1 Закона № 1, ст. 4 Закона № 9).",
+          "text_vi": "Các giao dịch tài sản số được thực hiện tự do bằng Solid (TSD) hoặc rổ tiền tệ dự trữ (RUB, USD, EUR); trao đổi điện tử hoặc xác nhận chuyển khoản được công nhận là bằng chứng giao dịch hợp lệ. Thuế áp dụng theo Luật số 2 (0% thu nhập bên ngoài / 5% thu nhập nội bộ, không phụ phí). Công dân vị thành niên (J-TRV) có quyền sở hữu các tác phẩm số và khoản tiết kiệm mục tiêu dưới sự quản lý của phụ huynh đến đủ 18 tuổi."
+        },
+        {
+          "num_ru": "Статьи 5–7. Цифровое завещание, защита и ответственность",
+          "num_vi": "Điều 5–7. Di chúc số, bảo vệ và trách nhiệm pháp lý",
+          "text_ru": "Гражданин вправе составить Цифровое завещание (хранение в семье или конфиденциальное депонирование в Канцелярии); без завещания активы переходят семье по Закону № 9 при безвозмездном содействии Канцелярии в переоформлении внутренних активов и балансов TSD. Запрещены взлом, хищение, шифрование ради вымогательства, уничтожение данных и плагиат. Споры решаются через переговоры и Королевский арбитраж (Закон № 8) с возмещением ущерба и ответственностью по Закону № 10.",
+          "text_vi": "Công dân có quyền lập Di chúc số (lưu giữ trong gia đình hoặc ký gửi bảo mật tại Văn phòng Hoàng gia); nếu không có di chúc, tài sản chuyển cho gia đình theo Luật số 9 với sự hỗ trợ miễn phí từ Văn phòng Hoàng gia. Nghiêm cấm xâm nhập, đánh cắp, mã hóa tống tiền, phá hủy dữ liệu và đạo nhái. Tranh chấp được giải quyết qua thương lượng và Trọng tài Hoàng gia (Luật số 8) kèm nghĩa vụ bồi thường và chế tài theo Luật số 10."
+        }
+      ]
+    },
+    {
+      "id": "law-mutual-aid",
+      "code_ru": "Закон № 12",
+      "code_vi": "Luật số 12",
+      "title_ru": "Закон «О взаимопомощи граждан и Королевском фонде поддержки»",
+      "title_vi": "Luật về Tương trợ Công dân và Quỹ Hỗ trợ Hoàng gia",
+      "summary_ru": "Добровольная Сеть гражданской взаимопомощи и целевой Королевский фонд поддержки (экстренная помощь, образовательные гранты, поддержка семей J-TRV, микрогранты и беспроцентные займы в TSD) без налогов и бюрократии.",
+      "summary_vi": "Mạng lưới Tương trợ Công dân tự nguyện và Quỹ Hỗ trợ Hoàng gia (cứu trợ khẩn cấp, học bổng giáo dục, hỗ trợ gia đình có trẻ em J-TRV, tài trợ nhỏ và khoản vay không lãi suất bằng TSD) miễn thuế và phi hành chính hóa.",
+      "articles": [
+        {
+          "num_ru": "Статьи 1–3. Принципы и Сеть гражданской взаимопомощи",
+          "num_vi": "Điều 1–3. Nguyên tắc và Mạng lưới Tương trợ Công dân",
+          "text_ru": "Взаимопомощь строится на добровольности, адресности, конфиденциальности, минимуме формализма и недопустимости злоупотреблений. Граждане вправе добровольно помогать друг другу (язык, быт и переезд, контакты, советы, экстренная связь); отказ не влечёт санкций. Частная помощь может быть безвозмездной либо возвратной — при возвратной основе сумма, валюта и срок заранее фиксируются в переписке и подлежат добросовестному исполнению.",
+          "text_vi": "Hệ thống tương trợ dựa trên tính tự nguyện, đúng đối tượng, bảo mật, tối giản thủ tục và chống lạm dụng. Công dân có quyền tự nguyện hỗ trợ nhau (ngôn ngữ, định cư, kết nối, tư vấn, liên hệ khẩn cấp) mà không chịu bất kỳ chế tài nào nếu từ chối. Hỗ trợ cá nhân có thể miễn phí hoặc có hoàn trả — với khoản hoàn trả, số tiền, đơn vị tiền tệ và thời hạn phải được ghi nhận trước qua trao đổi văn bản hoặc điện tử."
+        },
+        {
+          "num_ru": "Статьи 4–5. Королевский фонд поддержки и порядок получения",
+          "num_vi": "Điều 4–5. Quỹ Hỗ trợ Hoàng gia và trình tự nhận hỗ trợ",
+          "text_ru": "Фонд учреждается как целевой резерв в составе Государственной казны под контролем Короля (отчисления Казны, дотации Казны Династии, добровольные взносы в TSD, RUB, USD, EUR; учёт ведёт Минфин без права самостоятельного расходования). Взносы и безвозмездные выплаты не облагаются налогами и комиссиями. Четыре программы: экстренная помощь в кризисе, образовательные гранты (Закон № 7), поддержка семей с детьми J-TRV (Закон № 9), стартовые микрогранты и беспроцентные займы в TSD. Обращаются граждане (TRV/J-TRV) вне цифровой изоляции в свободной форме; решение принимает лично Король.",
+          "text_vi": "Quỹ là khoản dự phòng mục tiêu trong Ngân khố Nhà nước dưới quyền kiểm soát trực tiếp của Quốc vương (từ phân bổ ngân khố, bổ trợ của Ngân khố Hoàng tộc và đóng góp tự nguyện bằng TSD, RUB, USD, EUR; Bộ Tài chính hạch toán nhưng không có quyền tự chi). Mọi khoản đóng góp và hỗ trợ không hoàn lại đều miễn thuế và phí. Bốn chương trình gồm: cứu trợ khẩn cấp, học bổng giáo dục (Luật số 7), hỗ trợ gia đình có trẻ em J-TRV (Luật số 9), tài trợ khởi đầu và vay không lãi suất bằng TSD. Công dân (TRV/J-TRV) không trong diện cách ly nộp đơn tự do; Quốc vương trực tiếp quyết định."
+        },
+        {
+          "num_ru": "Статьи 6–7. Конфиденциальность и ответственность",
+          "num_vi": "Điều 6–7. Bảo mật và trách nhiệm pháp lý",
+          "text_ru": "Факт обращения за экстренной или семейной помощью и размер выплаты конфиденциальны и не публикуются без согласия получателя; сведения о грантах публикуются только в согласованном объёме. Подлог, нецелевая трата гранта и злостный невозврат рассматриваются в Королевском арбитраже (Закон № 8) и влекут возврат средств, утрату права на Фонд и санкции по Закону № 10 вплоть до цифровой изоляции или лишения гражданства.",
+          "text_vi": "Thông tin xin hỗ trợ khẩn cấp hoặc gia đình và mức chi trả được giữ bí mật tuyệt đối nếu không có sự đồng ý của người nhận; thông tin học bổng/tài trợ dự án chỉ công bố trong phạm vi đã thống nhất. Hành vi gian lận, sử dụng sai mục đích tài trợ hoặc cố tình không hoàn trả sẽ bị xử lý qua Trọng tài Hoàng gia (Luật số 8), buộc hoàn trả toàn bộ, mất quyền nhận hỗ trợ và chịu chế tài theo Luật số 10."
         }
       ]
     },
@@ -433,6 +527,42 @@
     }
   ],
   "updates": [
+    {
+      "id": "upd-2026-12-08-law12",
+      "date": "2026-12-08",
+      "number": "Закон № 12",
+      "number_vi": "Luật số 12",
+      "target": "law",
+      "parent_id": "law-mutual-aid",
+      "title_ru": "Принят Закон «О взаимопомощи граждан и Королевском фонде поддержки»",
+      "title_vi": "Ban hành Luật về Tương trợ Công dân và Quỹ Hỗ trợ Hoàng gia",
+      "text_ru": "Закреплены правила добровольной Сети гражданской взаимопомощи и учреждён целевой Королевский фонд поддержки (экстренная помощь, образовательные гранты, поддержка семей J-TRV, микрогранты и беспроцентные займы в TSD без налогов и комиссий).",
+      "text_vi": "Thiết lập Mạng lưới Tương trợ Công dân tự nguyện và Quỹ Hỗ trợ Hoàng gia (cứu trợ khẩn cấp, học bổng, hỗ trợ gia đình J-TRV, tài trợ nhỏ và vay không lãi suất bằng TSD miễn thuế và phí)."
+    },
+    {
+      "id": "upd-2026-12-08-law11",
+      "date": "2026-12-08",
+      "number": "Закон № 11",
+      "number_vi": "Luật số 11",
+      "target": "law",
+      "parent_id": "law-digital-assets",
+      "title_ru": "Принят Закон «О цифровых активах и цифровой собственности граждан»",
+      "title_vi": "Ban hành Luật về Tài sản số và Quyền sở hữu Kỹ thuật số của Công dân",
+      "text_ru": "Частные цифровые активы граждан и резидентов (домены, код, аккаунты, контент, балансы в TSD и токены, ключи) приравнены к материальной собственности; закреплены гарантии неприкосновенности и право на Цифровое завещание.",
+      "text_vi": "Công nhận tài sản số cá nhân của công dân và cư dân số ngang bằng tài sản vật chất; xác lập quyền bất khả xâm phạm và quyền lập Di chúc số."
+    },
+    {
+      "id": "upd-2026-12-08-law10-rev",
+      "date": "2026-12-08",
+      "number": "Поправка к Закону № 10",
+      "number_vi": "Sửa đổi Luật số 10",
+      "target": "law",
+      "parent_id": "law-eresidency-isolation",
+      "title_ru": "Детализирован режим цифровой изоляции (3 ступени, сроки и гарантии)",
+      "title_vi": "Chi tiết hóa chế độ cách ly kỹ thuật số (3 cấp độ, thời hạn và cơ chế bảo vệ)",
+      "text_ru": "Закон № 10 дополнен тремя ступенями изоляции (Частичная, Деловая, Полная), точными сроками, 72-часовым правом на объяснения, экстренной 24-часовой блокировкой Кибергвардии и правилами погашения обязательств в TSD.",
+      "text_vi": "Bổ sung vào Luật số 10 ba cấp độ cách ly (Một phần, Kinh doanh, Toàn phần), thời hạn cụ thể, quyền giải trình trong 72 giờ, chặn khẩn cấp 24 giờ và quy định thanh toán nghĩa vụ bằng TSD."
+    },
     {
       "id": "upd-2026-12-02-law10",
       "date": "2026-12-02",

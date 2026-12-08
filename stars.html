@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Звёздная карта Королевства Тарвия — Bản đồ sao Vương quốc Tarvia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            tarvia: {
+              bg: '#050914',
+              surface: '#0B1328',
+              navy: '#0B2447',
+              royal: '#143D7A',
+              gold: '#D4AF37',
+              yellow: '#FFD600',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #050914;
+      color: #E2E8F0;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    canvas#skyCanvas {
+      touch-action: none;
+      cursor: grab;
+      display: block;
+    }
+    canvas#skyCanvas:active {
+      cursor: grabbing;
+    }
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.14);
+    }
+    input[type="range"] {
+      accent-color: #D4AF37;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col bg-[#050914] text-slate-200">
+  <!-- Top Tricolor Accent Line -->
+  <div class="h-1 w-full bg-gradient-to-r from-[#D21F2A] via-[#FFFFFF] to-[#FFD600]"></div>
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-[#050914]/95 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#0F244E] to-[#1F0E29] border border-[#D4AF37]/60 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-[#D4AF37]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="hdrTitle" class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight">Звёздная карта Тарвии</h1>
+          <p id="hdrSub" class="text-xs text-slate-400">Небесная сфера Млечного Пути • Реальные координаты звёзд</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="laws.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg border border-slate-700/80 bg-[#0B1328] hover:border-[#D4AF37]/60 text-xs font-medium text-amber-200 transition">Законы</a>
+        <a href="verify.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg border border-slate-700/80 bg-[#0B1328] hover:border-[#D4AF37]/60 text-xs font-medium text-slate-200 transition">Паспорта</a>
+        <a href="index.html" class="px-3 py-1.5 rounded-lg border border-slate-700/80 bg-[#0B1328] hover:border-[#D4AF37]/60 text-xs font-medium text-slate-200 transition">← На главную</a>
+        <div class="inline-flex rounded-lg border border-slate-700/80 bg-[#0B1328] p-0.5 text-xs font-semibold">
+          <button id="btnLangRu" type="button" class="px-2.5 py-1 rounded-md bg-[#D4AF37] text-[#050914] transition">RU</button>
+          <button id="btnLangVi" type="button" class="px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- Sky Dome Canvas Column -->
+    <section class="lg:col-span-8 flex flex-col gap-3">
+      <!-- Date Presets -->
+      <div class="flex flex-wrap gap-2" id="presetBar">
+        <button type="button" data-preset="founding" class="preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[#D4AF37] bg-[#D4AF37]/15 text-[#FDE68A] transition">
+          Основание Тарвии (03.03.2026)
+        </button>
+        <button type="button" data-preset="king" class="preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-[#0B1328] text-slate-300 hover:border-[#D4AF37]/60 transition">
+          День Короля (05.12.1997)
+        </button>
+        <button type="button" data-preset="maya" class="preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-[#0B1328] text-slate-300 hover:border-[#D4AF37]/60 transition">
+          Принцесса Майя (22.03.2025)
+        </button>
+        <button type="button" data-preset="now" class="preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-[#0B1328] text-slate-300 hover:border-[#D4AF37]/60 transition">
+          Небо сейчас
+        </button>
+      </div>
+
+      <!-- Canvas Container -->
+      <div class="relative rounded-2xl border border-slate-800 bg-[#03060E] overflow-hidden gold-glow">
+        <canvas id="skyCanvas" class="w-full h-[430px] sm:h-[520px]"></canvas>
+
+        <!-- Floating HUD top-left -->
+        <div class="pointer-events-none absolute top-3 left-3 bg-[#050914]/80 backdrop-blur-sm border border-slate-800/90 rounded-lg px-3 py-1.5 text-xs">
+          <div id="hudEvent" class="font-semibold text-[#D4AF37]">Основание Тарвии</div>
+          <div id="hudMeta" class="text-slate-300 font-mono text-[11px]">03.03.2026 • 00:00 UTC+7 • 20.5°N, 105.9°E</div>
+        </div>
+
+        <!-- Zoom & Reset Controls bottom-right -->
+        <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
+          <button id="btnZoomIn" type="button" title="Увеличить" class="w-8 h-8 rounded-lg bg-[#0B1328]/90 border border-slate-700 hover:border-[#D4AF37] text-slate-200 font-bold text-sm flex items-center justify-center transition">+</button>
+          <button id="btnZoomOut" type="button" title="Уменьшить" class="w-8 h-8 rounded-lg bg-[#0B1328]/90 border border-slate-700 hover:border-[#D4AF37] text-slate-200 font-bold text-sm flex items-center justify-center transition">−</button>
+          <button id="btnAutoSpin" type="button" class="px-2.5 h-8 rounded-lg bg-[#0B1328]/90 border border-slate-700 hover:border-[#D4AF37] text-slate-200 text-xs font-medium transition">Авто</button>
+          <button id="btnReset" type="button" class="px-2.5 h-8 rounded-lg bg-[#0B1328]/90 border border-slate-700 hover:border-[#D4AF37] text-slate-200 text-xs font-medium transition">Сброс</button>
+        </div>
+
+        <!-- Hint bottom-left -->
+        <div id="hudHint" class="pointer-events-none absolute bottom-3 left-3 text-[11px] text-slate-400 bg-[#050914]/70 px-2.5 py-1 rounded-md hidden sm:block">
+          Тяните небо мышкой или пальцем • Клик по звезде — подробности
+        </div>
+      </div>
+
+      <!-- Time of Day Scrubber -->
+      <div class="rounded-xl border border-slate-800 bg-[#0B1328] p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex items-center justify-between sm:w-44 shrink-0">
+          <span id="lblTime" class="text-xs font-medium text-slate-300">Местное время</span>
+          <span id="valTime" class="font-mono text-sm font-semibold text-[#D4AF37]">00:00</span>
+        </div>
+        <input id="timeSlider" type="range" min="0" max="1439" value="0" class="w-full cursor-pointer" />
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Controls + Selected Star + Lore -->
+    <aside class="lg:col-span-4 flex flex-col gap-3">
+      <!-- Selected Star Card -->
+      <div class="rounded-xl border border-[#D4AF37]/40 bg-[#0B1328] p-4">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span id="lblStarKicker" class="text-[11px] uppercase tracking-wider font-semibold text-[#D4AF37]">Выбранная звезда</span>
+          <span id="starRoyalBadge" class="hidden text-[10px] px-2 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#FDE68A] border border-[#D4AF37]/50 font-semibold">Звезда Тарвии</span>
+        </div>
+        <h2 id="starName" class="font-serif text-2xl font-bold text-white leading-tight">Сириус (Sirius)</h2>
+        <p id="starConst" class="text-xs text-slate-400 mt-0.5 mb-3">Созвездие Большой Пёс • α Canis Majoris</p>
+
+        <div class="grid grid-cols-3 gap-2 text-center mb-3">
+          <div class="rounded-lg bg-[#050914] border border-slate-800 p-2">
+            <div id="lblMag" class="text-[10px] text-slate-400">Блеск</div>
+            <div id="starMag" class="font-mono text-sm font-semibold text-white">−1.46</div>
+          </div>
+          <div class="rounded-lg bg-[#050914] border border-slate-800 p-2">
+            <div id="lblDist" class="text-[10px] text-slate-400">Расст. (св. лет)</div>
+            <div id="starDist" class="font-mono text-sm font-semibold text-white">8.6</div>
+          </div>
+          <div class="rounded-lg bg-[#050914] border border-slate-800 p-2">
+            <div id="lblAlt" class="text-[10px] text-slate-400">Высота</div>
+            <div id="starAlt" class="font-mono text-sm font-semibold text-[#D4AF37]">+42°</div>
+          </div>
+        </div>
+        <p id="starDesc" class="text-xs text-slate-300 leading-relaxed">Ярчайшая звезда ночного неба, хорошо заметная над Вьетнамом в мартовскую ночь основания Тарвии.</p>
+      </div>
+
+      <!-- Display Layers -->
+      <div class="rounded-xl border border-slate-800 bg-[#0B1328] p-4">
+        <h3 id="lblLayers" class="text-xs uppercase tracking-wider font-semibold text-slate-300 mb-3">Слои небесной карты</h3>
+        <div class="space-y-2.5 text-sm">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span id="optMilkyWay" class="text-slate-200">Полоса Млечного Пути</span>
+            <input id="chkMilkyWay" type="checkbox" checked class="w-4 h-4 accent-[#D4AF37]" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span id="optConst" class="text-slate-200">Линии созвездий</span>
+            <input id="chkConst" type="checkbox" checked class="w-4 h-4 accent-[#D4AF37]" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span id="optLabels" class="text-slate-200">Названия звёзд</span>
+            <input id="chkLabels" type="checkbox" checked class="w-4 h-4 accent-[#D4AF37]" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span id="optRoyal" class="text-slate-200">Подсветка звёзд Тарвии</span>
+            <input id="chkRoyal" type="checkbox" checked class="w-4 h-4 accent-[#D4AF37]" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span id="optGrid" class="text-slate-200">Координатная сетка</span>
+            <input id="chkGrid" type="checkbox" class="w-4 h-4 accent-[#D4AF37]" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Meaning of Tarvia Note -->
+      <div class="rounded-xl border border-slate-800/90 bg-gradient-to-br from-[#0B1328] to-[#140B24] p-4">
+        <div id="lblMeaningTitle" class="text-xs uppercase tracking-wider font-semibold text-[#D4AF37] mb-1.5">«Звёздный путь» Тарвии</div>
+        <p id="lblMeaningText" class="text-xs text-slate-300 leading-relaxed">
+          Название «Тарвия» (Tarvia) соединяет латинское <em>via</em> («путь») и созвучие со словом <em>star</em> («звезда»), символически связывая имя Королевства с его флагом — Млечным Путём.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Real J2000 bright star catalog: [id, ra(hours), dec(deg), mag, colorHex, distLY, royal, ruName, viName, enName, constRu, constVi, bayer, descRu, descVi]
+    const STARS = [
+      ['sirius', 6.7525, -16.716, -1.46, '#CAE8FF', 8.6, true, 'Сириус', 'Thiên Lang (Sirius)', 'Sirius', 'Большой Пёс', 'Đại Khuyển', 'α CMa', 'Ярчайшая звезда ночного неба, сияющая над горизонтом в вечер основания Тарвии.', 'Ngôi sao sáng nhất bầu trời đêm, rực sáng trong đêm thành lập Tarvia.'],
+      ['canopus', 6.3992, -52.696, -0.74, '#FFF6DC', 310, false, 'Канопус', 'Lão Nhân (Canopus)', 'Canopus', 'Киль', 'Thuyền Để', 'α Car', 'Вторая по яркости звезда неба, хорошо видна из тропических широт Вьетнама.', 'Ngôi sao sáng thứ hai bầu trời, quan sát rõ từ vĩ độ nhiệt đới Việt Nam.'],
+      ['arcturus', 14.261, 19.182, -0.05, '#FFD19C', 36.7, true, 'Арктур', 'Đại Giác (Arcturus)', 'Arcturus', 'Волопас', 'Mục Phu', 'α Boo', 'Ярчайший оранжевый гигант Северного полушария, путеводная звезда весны.', 'Sao khổng lồ cam sáng nhất bán cầu Bắc, ngôi sao dẫn đường mùa xuân.'],
+      ['vega', 18.6156, 38.784, 0.03, '#D4E8FF', 25.0, true, 'Вега', 'Chức Nữ (Vega)', 'Vega', 'Лира', 'Thiên Cầm', 'α Lyr', 'Главная вершина Летнего треугольника на краю Млечного Пути.', 'Đỉnh sáng nhất của Tam giác Mùa Hè bên rìa Dải Ngân Hà.'],
+      ['capella', 5.2782, 45.998, 0.08, '#FFF0B8', 42.9, false, 'Капелла', 'Ngũ Xa Nhị (Capella)', 'Capella', 'Возничий', 'Ngự Phu', 'α Aur', 'Золотистая звезда-гигант, украшающая зимне-весеннее небо.', 'Ngôi sao vàng rực rỡ trên bầu trời mùa đông và đầu xuân.'],
+      ['rigel', 5.2423, -8.202, 0.13, '#C7E2FF', 860, false, 'Ригель', 'Sâm Túc Thất (Rigel)', 'Rigel', 'Орион', 'Lạp Hộ', 'β Ori', 'Бело-голубой сверхгигант у подножия созвездия Ориона.', 'Siêu sao xanh-trắng khổng lồ ở chân chòm sao Lạp Hộ.'],
+      ['procyon', 7.655, 5.225, 0.34, '#FFF6E0', 11.5, false, 'Процион', 'Nam Hà Tam (Procyon)', 'Procyon', 'Малый Пёс', 'Tiểu Khuyển', 'α CMi', 'Одна из ближайших к Солнцу ярких звёзд, спутник Сириуса.', 'Một trong những ngôi sao sáng gần Mặt Trời nhất, đồng hành cùng Sirius.'],
+      ['betelgeuse', 5.9195, 7.407, 0.42, '#FFB57A', 548, true, 'Бетельгейзе', 'Sâm Túc Tứ (Betelgeuse)', 'Betelgeuse', 'Орион', 'Lạp Hộ', 'α Ori', 'Красный сверхгигант в плече Ориона — один из главных ориентиров зимнего неба.', 'Siêu sao đỏ khổng lồ trên vai Lạp Hộ — điểm định vị nổi bật bầu trời đêm.'],
+      ['altair', 19.8464, 8.868, 0.76, '#E4F0FF', 16.7, true, 'Альтаир', 'Ngưu Lang (Altair)', 'Altair', 'Орёл', 'Thiên Ưng', 'α Aql', 'Быстро вращающаяся звезда в самом сердце полосы Млечного Пути.', 'Ngôi sao quay cực nhanh nằm ngay trung tâm Dải Ngân Hà.'],
+      ['aldebaran', 4.5987, 16.509, 0.86, '#FFC285', 65.3, false, 'Альдебаран', 'Tất Túc Ngũ (Aldebaran)', 'Aldebaran', 'Телец', 'Kim Ngưu', 'α Tau', 'Оранжевый глаз созвездия Тельца на пути зимнего Млечного Пути.', 'Mắt cam rực rỡ của chòm sao Kim Ngưu.'],
+      ['antares', 16.4901, -26.432, 0.96, '#FF9E6E', 550, false, 'Антарес', 'Tâm Túc Nhị (Antares)', 'Antares', 'Скорпион', 'Thiên Yết', 'α Sco', 'Алое «сердце Скорпиона» рядом с ярчайшим центром Млечного Пути.', 'Trái tim đỏ rực của chòm Thiên Yết gần trung tâm Dải Ngân Hà.'],
+      ['spica', 13.4199, -11.161, 0.97, '#C9E4FF', 250, false, 'Спика', 'Giác Túc Nhất (Spica)', 'Spica', 'Дева', 'Xử Nữ', 'α Vir', 'Голубая двойная звезда весеннего неба, символ урожая и обновления.', 'Ngôi sao đôi xanh sáng rực trên bầu trời mùa xuân.'],
+      ['pollux', 7.7553, 28.026, 1.14, '#FFD9A8', 33.8, false, 'Поллукс', 'Bắc Hà Tam (Pollux)', 'Pollux', 'Близнецы', 'Song Tử', 'β Gem', 'Ярчайшая звезда созвездия Близнецов.', 'Ngôi sao sáng nhất trong chòm Song Tử.'],
+      ['fomalhaut', 22.9608, -29.622, 1.16, '#E2EEFF', 25.1, false, 'Фомальгаут', 'Bắc Lạc Sư Môn (Fomalhaut)', 'Fomalhaut', 'Южная Рыба', 'Nam Ngư', 'α PsA', 'Одинокая яркая звезда осеннего южного неба.', 'Ngôi sao sáng cô độc nổi bật trên bầu trời mùa thu.'],
+      ['deneb', 20.6905, 45.280, 1.25, '#DCEBFF', 2615, true, 'Денеб', 'Thiên Tân Tứ (Deneb)', 'Deneb', 'Лебедь', 'Thiên Nga', 'α Cyg', 'Мощный сверхгигант, отмечающий хвост Лебедя прямо на оси Млечного Пути.', 'Siêu sao cực sáng đánh dấu đuôi Thiên Nga ngay trên trục Dải Ngân Hà.'],
+      ['regulus', 10.1395, 11.967, 1.35, '#D1E7FF', 79.3, true, 'Регул', 'Hiên Viên Thập Tứ (Regulus)', 'Regulus', 'Лев', 'Sư Tử', 'α Leo', '«Королевская звезда» — сердце созвездия Льва, восходящее в ночь основания Тарвии.', '«Ngôi sao Hoàng gia» — trái tim chòm Sư Tử, rực sáng đêm thành lập Tarvia.'],
+      ['polaris', 2.5303, 89.264, 1.98, '#FFF5D6', 433, true, 'Полярная звезда', 'Sao Bắc Đẩu (Polaris)', 'Polaris', 'Малая Медведица', 'Tiểu Hùng', 'α UMi', 'Неподвижный ориентир Севера и символ неизменного курса Короны.', 'Điểm định hướng bất biến phương Bắc và biểu tượng đường hướng vững bền.'],
+      ['acrux', 12.4433, -63.099, 0.76, '#C8E4FF', 321, false, 'Акрукс', 'Thập Tự Nam (Acrux)', 'Acrux', 'Южный Крест', 'Nam Thập Tự', 'α Cru', 'Главная звезда Южного Креста, видимая у южного горизонта Вьетнама.', 'Ngôi sao chính của chòm Nam Thập Tự ở chân trời phía Nam Việt Nam.'],
+      ['mimosa', 12.7953, -59.689, 1.25, '#C8E4FF', 280, false, 'Мимоза', 'Mimosa', 'Mimosa', 'Южный Крест', 'Nam Thập Tự', 'β Cru', 'Яркая голубая звезда Южного Креста.', 'Ngôi sao xanh sáng trong chòm Nam Thập Tự.'],
+      ['gacrux', 12.5194, -57.113, 1.63, '#FFC18A', 88.6, false, 'Гакрукс', 'Gacrux', 'Gacrux', 'Южный Крест', 'Nam Thập Tự', 'γ Cru', 'Красный гигант на вершине Южного Креста.', 'Sao khổng lồ đỏ ở đỉnh chòm Nam Thập Tự.'],
+      ['castor', 7.5767, 31.888, 1.58, '#E4F0FF', 51, false, 'Кастор', 'Bắc Hà Nhị (Castor)', 'Castor', 'Близнецы', 'Song Tử', 'α Gem', 'Шестикратная звёздная система в созвездии Близнецов.', 'Hệ sáu ngôi sao kỳ thú trong chòm Song Tử.'],
+      ['bellatrix', 5.4189, 6.350, 1.64, '#CBE4FF', 250, false, 'Беллатрикс', 'Bellatrix', 'Bellatrix', 'Орион', 'Lạp Hộ', 'γ Ori', 'Западное плечо Ориона.', 'Vai tây của chòm sao Lạp Hộ.'],
+      ['alnilam', 5.6036, -1.202, 1.69, '#CBE4FF', 2000, false, 'Альнилам', 'Alnilam', 'Alnilam', 'Орион', 'Lạp Hộ', 'ε Ori', 'Центральная звезда пояса Ориона.', 'Ngôi sao trung tâm đai lưng Lạp Hộ.'],
+      ['alnitak', 5.6793, -1.943, 1.77, '#CBE4FF', 1260, false, 'Альнитак', 'Alnitak', 'Alnitak', 'Орион', 'Lạp Hộ', 'ζ Ori', 'Восточная звезда пояса Ориона.', 'Ngôi sao phía đông đai lưng Lạp Hộ.'],
+      ['mintaka', 5.5334, -0.299, 2.23, '#CBE4FF', 1200, false, 'Минтака', 'Mintaka', 'Mintaka', 'Орион', 'Lạp Hộ', 'δ Ori', 'Западная звезда пояса Ориона почти на небесном экваторе.', 'Ngôi sao phía tây đai lưng Lạp Hộ gần xích đạo trời.'],
+      ['saiph', 5.7959, -9.670, 2.06, '#CBE4FF', 650, false, 'Саиф', 'Saiph', 'Saiph', 'Орион', 'Lạp Hộ', 'κ Ori', 'Юго-восточная звезда фигуры Ориона.', 'Ngôi sao đông nam của chòm Lạp Hộ.'],
+      // Ursa Major (Big Dipper)
+      ['dubhe', 11.0621, 61.751, 1.79, '#FFD6A0', 123, false, 'Дубхе', 'Thiên Khu (Dubhe)', 'Dubhe', 'Большая Медведица', 'Đại Hùng', 'α UMa', 'Звезда-указатель ковша Большой Медведицы на Полярную.', 'Ngôi sao chỉ hướng từ Bắc Đẩu tới Sao Bắc Cực.'],
+      ['merak', 11.0307, 56.382, 2.37, '#E6F0FF', 79.7, false, 'Мерак', 'Thiên Tuyền (Merak)', 'Merak', 'Большая Медведица', 'Đại Hùng', 'β UMa', 'Нижняя звезда-указатель ковша Большой Медведицы.', 'Ngôi sao chỉ hướng phía dưới gàu Bắc Đẩu.'],
+      ['phecda', 11.8972, 53.695, 2.44, '#E6F0FF', 83.2, false, 'Фекда', 'Thiên Cơ (Phecda)', 'Phecda', 'Большая Медведица', 'Đại Hùng', 'γ UMa', 'Звезда основания ковша Большой Медведицы.', 'Ngôi sao ở đáy gàu Bắc Đẩu.'],
+      ['megrez', 12.2570, 57.033, 3.31, '#E6F0FF', 80.5, false, 'Мегрец', 'Thiên Quyền (Megrez)', 'Megrez', 'Большая Медведица', 'Đại Hùng', 'δ UMa', 'Соединение ковша и ручки Большой Медведицы.', 'Điểm nối giữa gàu và cán chòm Đại Hùng.'],
+      ['alioth', 12.9005, 55.960, 1.77, '#E8F2FF', 82.6, false, 'Алиот', 'Ngọc Hành (Alioth)', 'Alioth', 'Большая Медведица', 'Đại Hùng', 'ε UMa', 'Ярчайшая звезда Большой Медведицы.', 'Ngôi sao sáng nhất trong chòm Đại Hùng.'],
+      ['mizar', 13.3987, 54.925, 2.27, '#E8F2FF', 82.9, false, 'Мицар', 'Khai Dương (Mizar)', 'Mizar', 'Большая Медведица', 'Đại Hùng', 'ζ UMa', 'Знаменитая двойная звезда в ручке ковша.', 'Ngôi sao đôi nổi tiếng trên cán gàu Bắc Đẩu.'],
+      ['alkaid', 13.7923, 49.313, 1.86, '#D0E6FF', 104, false, 'Алькаид', 'Dao Quang (Alkaid)', 'Alkaid', 'Большая Медведица', 'Đại Hùng', 'η UMa', 'Крайняя звезда ручки ковша Большой Медведицы.', 'Ngôi sao cuối cán gàu chòm Đại Hùng.'],
+      // Cassiopeia
+      ['caph', 0.1529, 59.150, 2.27, '#FFF2D0', 54.7, false, 'Каф', 'Caph', 'Caph', 'Кассиопея', 'Thiên Hậu', 'β Cas', 'Западная звезда характерной W-фигуры Кассиопеи.', 'Ngôi sao phía tây hình chữ W của chòm Thiên Hậu.'],
+      ['schedar', 0.6751, 56.537, 2.23, '#FFD19A', 228, false, 'Шедар', 'Schedar', 'Schedar', 'Кассиопея', 'Thiên Hậu', 'α Cas', 'Оранжевый гигант Кассиопеи в полосе Млечного Пути.', 'Sao khổng lồ cam trong chòm Thiên Hậu trên Dải Ngân Hà.'],
+      ['gamma_cas', 0.9451, 60.717, 2.47, '#CBE4FF', 550, false, 'Гамма Кассиопеи', 'Gamma Cas', 'Navi', 'Кассиопея', 'Thiên Hậu', 'γ Cas', 'Центральная звезда Кассиопеи.', 'Ngôi sao trung tâm chòm Thiên Hậu.'],
+      ['ruchbah', 1.4303, 60.235, 2.68, '#E4F0FF', 99.4, false, 'Рукбах', 'Ruchbah', 'Ruchbah', 'Кассиопея', 'Thiên Hậu', 'δ Cas', 'Звезда Кассиопеи на северной дуге Млечного Пути.', 'Ngôi sao trong chòm Thiên Hậu trên cung Bắc Dải Ngân Hà.'],
+      ['segin', 1.9066, 63.670, 3.37, '#CBE4FF', 410, false, 'Сегин', 'Segin', 'Segin', 'Кассиопея', 'Thiên Hậu', 'ε Cas', 'Восточная вершина созвездия Кассиопеи.', 'Đỉnh phía đông của chòm Thiên Hậu.'],
+      // Cygnus (Northern Cross)
+      ['sadr', 20.3705, 40.257, 2.20, '#FFF2CC', 1800, false, 'Садр', 'Sadr', 'Sadr', 'Лебедь', 'Thiên Nga', 'γ Cyg', 'Центр Северного Креста в самой гуще Млечного Пути.', 'Trung tâm Thập Tự Bắc giữa lòng Dải Ngân Hà.'],
+      ['gienah_cyg', 20.7702, 33.970, 2.46, '#FFD7A3', 72.7, false, 'Гиенах', 'Gienah', 'Gienah', 'Лебедь', 'Thiên Nga', 'ε Cyg', 'Восточное крыло созвездия Лебедя.', 'Cánh đông của chòm Thiên Nga.'],
+      ['fawaris', 19.7496, 45.131, 2.87, '#DCEBFF', 165, false, 'Фаварис', 'Fawaris', 'Fawaris', 'Лебедь', 'Thiên Nga', 'δ Cyg', 'Западное крыло созвездия Лебедя.', 'Cánh tây của chòm Thiên Nga.'],
+      ['albireo', 19.5120, 27.960, 3.08, '#FFD396', 430, false, 'Альбирео', 'Albireo', 'Albireo', 'Лебедь', 'Thiên Nga', 'β Cyg', 'Знаменитая золотисто-голубая двойная звезда — клюв Лебедя.', 'Cặp sao đôi vàng-xanh nổi tiếng ở đầu chòm Thiên Nga.'],
+      // Leo
+      ['denebola', 11.8177, 14.572, 2.14, '#E8F2FF', 35.9, false, 'Денебола', 'Denebola', 'Denebola', 'Лев', 'Sư Tử', 'β Leo', 'Хвост созвездия Льва.', 'Đuôi của chòm sao Sư Tử.'],
+      ['algieba', 10.3329, 19.842, 2.08, '#FFD396', 130, false, 'Альгиеба', 'Algieba', 'Algieba', 'Лев', 'Sư Tử', 'γ Leo', 'Яркая золотая двойная звезда в гриве Льва.', 'Ngôi sao đôi màu vàng sáng trong bờm Sư Tử.'],
+      ['zosma', 11.2351, 20.524, 2.56, '#E8F2FF', 58.4, false, 'Зосма', 'Zosma', 'Zosma', 'Лев', 'Sư Tử', 'δ Leo', 'Спина созвездия Льва.', 'Lưng của chòm sao Sư Tử.'],
+      // Scorpius
+      ['shaula', 17.5601, -37.104, 1.63, '#CBE4FF', 570, false, 'Шаула', 'Shaula', 'Shaula', 'Скорпион', 'Thiên Yết', 'λ Sco', 'Жало Скорпиона у самого центра Млечного Пути.', 'Đuôi chòm Thiên Yết gần trung tâm Dải Ngân Hà.'],
+      ['sargas', 17.6220, -42.998, 1.87, '#FFF2CC', 300, false, 'Саргас', 'Sargas', 'Sargas', 'Скорпион', 'Thiên Yết', 'θ Sco', 'Яркая южная звезда в изгибе хвоста Скорпиона.', 'Ngôi sao sáng phía nam của chòm Thiên Yết.'],
+      ['dschubba', 16.0056, -22.622, 2.32, '#CBE4FF', 444, false, 'Джубба', 'Dschubba', 'Dschubba', 'Скорпион', 'Thiên Yết', 'δ Sco', 'Центральная звезда лба Скорпиона.', 'Ngôi sao trung tâm phần đầu chòm Thiên Yết.']
+    ];
+
+    const CONSTELLATION_LINES = [
+      // Orion
+      ['betelgeuse', 'bellatrix'], ['bellatrix', 'mintaka'], ['mintaka', 'alnilam'], ['alnilam', 'alnitak'],
+      ['alnitak', 'betelgeuse'], ['mintaka', 'rigel'], ['alnitak', 'saiph'], ['rigel', 'saiph'],
+      // Big Dipper
+      ['dubhe', 'merak'], ['merak', 'phecda'], ['phecda', 'megrez'], ['megrez', 'dubhe'],
+      ['megrez', 'alioth'], ['alioth', 'mizar'], ['mizar', 'alkaid'],
+      // Cassiopeia
+      ['caph', 'schedar'], ['schedar', 'gamma_cas'], ['gamma_cas', 'ruchbah'], ['ruchbah', 'segin'],
+      // Cygnus
+      ['deneb', 'sadr'], ['sadr', 'albireo'], ['fawaris', 'sadr'], ['sadr', 'gienah_cyg'],
+      // Summer Triangle
+      ['vega', 'deneb'], ['deneb', 'altair'], ['altair', 'vega'],
+      // Leo
+      ['regulus', 'algieba'], ['algieba', 'zosma'], ['zosma', 'denebola'], ['denebola', 'regulus'],
+      // Scorpius
+      ['dschubba', 'antares'], ['antares', 'sargas'], ['sargas', 'shaula'],
+      // Southern Cross
+      ['acrux', 'gacrux'], ['mimosa', 'acrux'],
+      // Winter Triangle
+      ['sirius', 'betelgeuse'], ['betelgeuse', 'procyon'], ['procyon', 'sirius']
+    ];
+
+    // Background faint stars (deterministic seed so sky is rich and consistent)
+    const BG_STARS = [];
+    (function generateBackgroundStars() {
+      let seed = 20260303;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      for (let i = 0; i < 420; i++) {
+        const ra = rand() * 24;
+        const sinDec = rand() * 2 - 1;
+        const dec = Math.asin(sinDec) * 180 / Math.PI;
+        const mag = 3.2 + rand() * 2.4;
+        const alpha = 0.25 + rand() * 0.55;
+        BG_STARS.push({ ra, dec, mag, alpha });
+      }
+    })();
+
+    // Precompute Milky Way galactic plane belt points (l = 0..360, b = -10..10)
+    // North Galactic Pole J2000: RA = 192.8595 deg, Dec = 27.1283 deg, l_NCP = 122.932 deg
+    const MILKY_WAY_PTS = [];
+    (function buildMilkyWay() {
+      const raP = 192.8595 * Math.PI / 180;
+      const decP = 27.1283 * Math.PI / 180;
+      const lNCP = 122.932 * Math.PI / 180;
+      let seed = 3032026;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      for (let i = 0; i < 360; i++) {
+        const l = (i + rand()) * Math.PI / 180;
+        const b = ((rand() + rand() - 1) * 11) * Math.PI / 180;
+        const sinDec = Math.sin(decP) * Math.sin(b) + Math.cos(decP) * Math.cos(b) * Math.cos(lNCP - l);
+        const dec = Math.asin(Math.max(-1, Math.min(1, sinDec)));
+        const y = Math.cos(b) * Math.sin(lNCP - l);
+        const x = Math.cos(decP) * Math.sin(b) - Math.sin(decP) * Math.cos(b) * Math.cos(lNCP - l);
+        let ra = Math.atan2(y, x) + raP;
+        if (ra < 0) ra += Math.PI * 2;
+        if (ra >= Math.PI * 2) ra -= Math.PI * 2;
+        const brightness = 0.5 + 0.5 * Math.cos(l); // brighter toward galactic center (l=0)
+        MILKY_WAY_PTS.push({
+          ra: ra * 12 / Math.PI,
+          dec: dec * 180 / Math.PI,
+          size: 16 + rand() * 26,
+          intensity: (0.045 + brightness * 0.065) * (1 - Math.abs(b) / 0.25)
+        });
+      }
+    })();
+
+    const PRESETS = {
+      founding: {
+        id: 'founding',
+        year: 2026, month: 3, day: 3, minutes: 0, tz: 7,
+        lat: 20.54, lon: 105.91,
+        ru: 'Основание Тарвии', vi: 'Ngày Thành lập Tarvia',
+        locRu: 'Вьетнам (20.5°N, 105.9°E)', locVi: 'Việt Nam (20.5°N, 105.9°E)',
+        defaultStar: 'sirius'
+      },
+      king: {
+        id: 'king',
+        year: 1997, month: 12, day: 5, minutes: 1320, tz: 3,
+        lat: 55.75, lon: 37.62,
+        ru: 'День Короля (Михаил I)', vi: 'Ngày Quốc vương (Mikhail I)',
+        locRu: 'Москва (55.8°N, 37.6°E)', locVi: 'Moskva (55.8°N, 37.6°E)',
+        defaultStar: 'polaris'
+      },
+      maya: {
+        id: 'maya',
+        year: 2025, month: 3, day: 22, minutes: 1260, tz: 7,
+        lat: 20.54, lon: 105.91,
+        ru: 'День Кронпринцессы Майи', vi: 'Ngày Công chúa Maya',
+        locRu: 'Вьетнам (20.5°N, 105.9°E)', locVi: 'Việt Nam (20.5°N, 105.9°E)',
+        defaultStar: 'regulus'
+      },
+      now: {
+        id: 'now',
+        year: 2026, month: 12, day: 5, minutes: 1260, tz: 7,
+        lat: 20.54, lon: 105.91,
+        ru: 'Живое небо сейчас', vi: 'Bầu trời hiện tại',
+        locRu: 'Вьетнам (20.5°N, 105.9°E)', locVi: 'Việt Nam (20.5°N, 105.9°E)',
+        defaultStar: 'betelgeuse'
+      }
+    };
+
+    const I18N = {
+      ru: {
+        hdrTitle: 'Звёздная карта Тарвии',
+        hdrSub: 'Небесная сфера Млечного Пути • Реальные координаты звёзд',
+        presets: {
+          founding: 'Основание Тарвии (03.03.2026)',
+          king: 'День Короля (05.12.1997)',
+          maya: 'Принцесса Майя (22.03.2025)',
+          now: 'Небо сейчас'
+        },
+        hudHint: 'Тяните небо мышкой или пальцем • Клик по звезде — подробности',
+        btnAuto: 'Авто',
+        btnReset: 'Сброс',
+        lblTime: 'Местное время',
+        lblStarKicker: 'Выбранная звезда',
+        starRoyalBadge: 'Звезда Тарвии',
+        lblMag: 'Блеск',
+        lblDist: 'Св. лет',
+        lblAlt: 'Высота',
+        lblLayers: 'Слои небесной карты',
+        optMilkyWay: 'Полоса Млечного Пути',
+        optConst: 'Линии созвездий',
+        optLabels: 'Названия звёзд',
+        optRoyal: 'Подсветка звёзд Тарвии',
+        optGrid: 'Координатная сетка',
+        lblMeaningTitle: '«Звёздный путь» Тарвии',
+        lblMeaningText: 'Название «Тарвия» (Tarvia) соединяет латинское <em>via</em> («путь») и созвучие со словом <em>star</em> («звезда»), символически связывая имя Королевства с его флагом — Млечным Путём.',
+        constPrefix: 'Созвездие ',
+        belowHorizon: 'Под горизонтом',
+        cardinals: ['С', 'В', 'Ю', 'З']
+      },
+      vi: {
+        hdrTitle: 'Bản đồ sao Vương quốc Tarvia',
+        hdrSub: 'Thiên cầu Dải Ngân Hà • Tọa độ sao thực tế',
+        presets: {
+          founding: 'Thành lập Tarvia (03.03.2026)',
+          king: 'Ngày Quốc vương (05.12.1997)',
+          maya: 'Công chúa Maya (22.03.2025)',
+          now: 'Bầu trời hiện tại'
+        },
+        hudHint: 'Kéo bầu trời bằng chuột hoặc ngón tay • Nhấn vào sao để xem chi tiết',
+        btnAuto: 'Tự quay',
+        btnReset: 'Đặt lại',
+        lblTime: 'Giờ địa phương',
+        lblStarKicker: 'Ngôi sao đang chọn',
+        starRoyalBadge: 'Ngôi sao Tarvia',
+        lblMag: 'Độ sáng',
+        lblDist: 'Năm AS',
+        lblAlt: 'Độ cao',
+        lblLayers: 'Lớp hiển thị',
+        optMilkyWay: 'Dải Ngân Hà',
+        optConst: 'Đường chòm sao',
+        optLabels: 'Tên ngôi sao',
+        optRoyal: 'Làm nổi bật sao Tarvia',
+        optGrid: 'Lưới tọa độ',
+        lblMeaningTitle: '«Con đường vì sao» Tarvia',
+        lblMeaningText: 'Tên gọi «Tarvia» kết hợp từ tiếng Latin <em>via</em> («con đường») và âm hưởng từ <em>star</em> («ngôi sao»), gắn kết biểu trưng với quốc kỳ Dải Ngân Hà.',
+        constPrefix: 'Chòm sao ',
+        belowHorizon: 'Dưới chân trời',
+        cardinals: ['B', 'Đ', 'N', 'T']
+      }
+    };
+
+    const state = {
+      lang: 'ru',
+      preset: 'founding',
+      minutes: 0,
+      rotAz: 180,     // view azimuth center in degrees
+      rotAlt: 42,     // view elevation tilt in degrees
+      zoom: 1.0,
+      autoSpin: false,
+      showMilkyWay: true,
+      showConst: true,
+      showLabels: true,
+      showRoyal: true,
+      showGrid: false,
+      selectedStarId: 'sirius',
+      projectedStars: []
+    };
+
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    const starById = {};
+    STARS.forEach(s => { starById[s[0]] = s; });
+
+    function getActiveDateParams() {
+      const p = PRESETS[state.preset];
+      if (state.preset === 'now') {
+        const d = new Date();
+        return {
+          year: d.getUTCFullYear(),
+          month: d.getUTCMonth() + 1,
+          day: d.getUTCDate(),
+          tz: 7,
+          lat: p.lat,
+          lon: p.lon
+        };
+      }
+      return p;
+    }
+
+    // Julian Date & Local Sidereal Time (degrees)
+    function computeLSTDegrees(year, month, day, localMinutes, tzOffset, lonDeg) {
+      const utcHours = (localMinutes / 60) - tzOffset;
+      const d = new Date(Date.UTC(year, month - 1, day, 0, 0, 0));
+      const jd = (d.getTime() / 86400000) + 2440587.5 + (utcHours / 24);
+      const T = (jd - 2451545.0) / 36525.0;
+      let gmst = 280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T;
+      gmst = ((gmst % 360) + 360) % 360;
+      return ((gmst + lonDeg) % 360 + 360) % 360;
+    }
+
+    // Convert RA (hours), Dec (deg) -> Azimuth (deg), Altitude (deg)
+    function raDecToAltAz(raHours, decDeg, lstDeg, latDeg) {
+      const raDeg = raHours * 15;
+      const haRad = ((lstDeg - raDeg) * Math.PI) / 180;
+      const decRad = (decDeg * Math.PI) / 180;
+      const latRad = (latDeg * Math.PI) / 180;
+      const sinAlt = Math.sin(decRad) * Math.sin(latRad) + Math.cos(decRad) * Math.cos(latRad) * Math.cos(haRad);
+      const altRad = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+      const cosAz = (Math.sin(decRad) - Math.sin(altRad) * Math.sin(latRad)) / (Math.cos(altRad) * Math.cos(latRad) + 1e-9);
+      let azRad = Math.acos(Math.max(-1, Math.min(1, cosAz)));
+      if (Math.sin(haRad) > 0) azRad = Math.PI * 2 - azRad;
+      return { alt: altRad * 180 / Math.PI, az: azRad * 180 / Math.PI };
+    }
+
+    // Stereographic-like dome projection centered on (rotAz, rotAlt)
+    function projectSky(azDeg, altDeg, w, h) {
+      const altR = altDeg * Math.PI / 180;
+      const azR = azDeg * Math.PI / 180;
+      const cAlt = state.rotAlt * Math.PI / 180;
+      const cAz = state.rotAz * Math.PI / 180;
+
+      // 3D unit vector on celestial sphere
+      const x = Math.cos(altR) * Math.sin(azR - cAz);
+      const y = Math.sin(altR);
+      const z = Math.cos(altR) * Math.cos(azR - cAz);
+
+      // Pitch by cAlt
+      const y2 = y * Math.cos(cAlt) - z * Math.sin(cAlt);
+      const z2 = y * Math.sin(cAlt) + z * Math.cos(cAlt);
+
+      if (z2 < -0.15) return null;
+      const scale = Math.min(w, h) * 0.48 * state.zoom;
+      const k = 1.65 / (1.65 + (1 - z2) * 0.85);
+      return {
+        x: w / 2 + x * scale * k,
+        y: h / 2 - y2 * scale * k,
+        z: z2
+      };
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      render();
+    }
+
+    function formatTime(mins) {
+      const m = ((Math.round(mins) % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return hh + ':' + mm;
+    }
+
+    function render() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      if (!w || !h) return;
+
+      const dp = getActiveDateParams();
+      const lstDeg = computeLSTDegrees(dp.year, dp.month, dp.day, state.minutes, dp.tz, dp.lon);
+
+      // Deep space radial gradient
+      const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.72);
+      bgGrad.addColorStop(0, '#0C1732');
+      bgGrad.addColorStop(0.55, '#060C1C');
+      bgGrad.addColorStop(1, '#02040A');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Optional coordinate grid (alt/az circles)
+      if (state.showGrid) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        for (let alt = 0; alt <= 60; alt += 30) {
+          ctx.beginPath();
+          let started = false;
+          for (let az = 0; az <= 360; az += 6) {
+            const p = projectSky(az, alt, w, h);
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+        for (let az = 0; az < 360; az += 45) {
+          ctx.beginPath();
+          let started = false;
+          for (let alt = 0; alt <= 90; alt += 5) {
+            const p = projectSky(az, alt, w, h);
+            if (!p) { started = false; continue; }
+            if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // Milky Way band
+      if (state.showMilkyWay) {
+        ctx.save();
+        for (let i = 0; i < MILKY_WAY_PTS.length; i++) {
+          const mp = MILKY_WAY_PTS[i];
+          const aa = raDecToAltAz(mp.ra, mp.dec, lstDeg, dp.lat);
+          if (aa.alt < -8) continue;
+          const p = projectSky(aa.az, aa.alt, w, h);
+          if (!p || p.z < 0) continue;
+          const r = mp.size * state.zoom;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+          grad.addColorStop(0, 'rgba(130, 170, 255, ' + mp.intensity.toFixed(3) + ')');
+          grad.addColorStop(0.5, 'rgba(170, 145, 235, ' + (mp.intensity * 0.45).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(10, 20, 45, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Horizon ring (alt = 0)
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      let hStarted = false;
+      for (let az = 0; az <= 360; az += 4) {
+        const p = projectSky(az, 0, w, h);
+        if (!p || p.z < 0) { hStarted = false; continue; }
+        if (!hStarted) { ctx.moveTo(p.x, p.y); hStarted = true; }
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Cardinal markers along horizon
+      const cardinals = I18N[state.lang].cardinals;
+      const cardAz = [0, 90, 180, 270];
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < 4; i++) {
+        const p = projectSky(cardAz[i], 2, w, h);
+        if (p && p.z > 0.05) {
+          ctx.fillStyle = 'rgba(212, 175, 55, 0.85)';
+          ctx.fillText(cardinals[i], p.x, p.y);
+        }
+      }
+
+      // Background stars
+      for (let i = 0; i < BG_STARS.length; i++) {
+        const bs = BG_STARS[i];
+        const aa = raDecToAltAz(bs.ra, bs.dec, lstDeg, dp.lat);
+        if (aa.alt < -2) continue;
+        const p = projectSky(aa.az, aa.alt, w, h);
+        if (!p || p.z < 0) continue;
+        const radius = Math.max(0.55, (5.8 - bs.mag) * 0.42);
+        const fade = aa.alt < 5 ? Math.max(0.15, (aa.alt + 2) / 7) : 1;
+        ctx.fillStyle = 'rgba(226, 236, 255, ' + (bs.alpha * fade).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Project bright catalog stars
+      const posMap = {};
+      state.projectedStars = [];
+      for (let i = 0; i < STARS.length; i++) {
+        const s = STARS[i];
+        const aa = raDecToAltAz(s[1], s[2], lstDeg, dp.lat);
+        const p = projectSky(aa.az, aa.alt, w, h);
+        if (p && p.z > 0 && aa.alt > -4) {
+          const item = { star: s, x: p.x, y: p.y, alt: aa.alt, az: aa.az };
+          posMap[s[0]] = item;
+          state.projectedStars.push(item);
+        }
+      }
+
+      // Constellation lines
+      if (state.showConst) {
+        ctx.strokeStyle = 'rgba(148, 185, 240, 0.30)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < CONSTELLATION_LINES.length; i++) {
+          const a = posMap[CONSTELLATION_LINES[i][0]];
+          const b = posMap[CONSTELLATION_LINES[i][1]];
+          if (!a || !b) continue;
+          if (Math.hypot(a.x - b.x, a.y - b.y) > Math.max(w, h) * 0.7) continue;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      // Draw catalog stars
+      for (let i = 0; i < state.projectedStars.length; i++) {
+        const item = state.projectedStars[i];
+        const s = item.star;
+        const mag = s[3];
+        const isRoyal = s[6];
+        const isSelected = s[0] === state.selectedStarId;
+        const r = Math.max(1.8, (3.4 - mag) * 1.15);
+
+        // Glow halo
+        const glowR = r * (isRoyal && state.showRoyal ? 4.4 : 2.8);
+        const grad = ctx.createRadialGradient(item.x, item.y, 0, item.x, item.y, glowR);
+        if (isRoyal && state.showRoyal) {
+          grad.addColorStop(0, 'rgba(255, 224, 130, 0.85)');
+          grad.addColorStop(0.4, 'rgba(212, 175, 55, 0.25)');
+          grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.75)');
+          grad.addColorStop(1, 'rgba(200, 225, 255, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Core dot
+        ctx.fillStyle = isRoyal && state.showRoyal ? '#FFF2B2' : s[4];
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Selection ring
+        if (isSelected) {
+          ctx.strokeStyle = '#FFD600';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(item.x, item.y, r + 6, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Labels
+        if (state.showLabels && (mag < 1.7 || (isRoyal && state.showRoyal) || isSelected)) {
+          const label = state.lang === 'vi' ? s[8].split(' (')[0] : s[7];
+          ctx.font = (isSelected || (isRoyal && state.showRoyal)) ? '600 11px Inter, sans-serif' : '400 10px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = isSelected ? '#FFD600' : (isRoyal && state.showRoyal ? '#FDE68A' : 'rgba(203, 213, 225, 0.85)');
+          ctx.fillText(label, item.x + r + 6, item.y);
+        }
+      }
+
+      updateSelectedStarCard(lstDeg, dp.lat);
+    }
+
+    function updateSelectedStarCard(lstDeg, latDeg) {
+      const s = starById[state.selectedStarId] || STARS[0];
+      const t = I18N[state.lang];
+      const aa = raDecToAltAz(s[1], s[2], lstDeg, latDeg);
+
+      document.getElementById('starName').textContent = state.lang === 'vi' ? s[8] : (s[7] + ' (' + s[9] + ')');
+      document.getElementById('starConst').textContent = t.constPrefix + (state.lang === 'vi' ? s[11] : s[10]) + ' • ' + s[12];
+      document.getElementById('starMag').textContent = (s[3] < 0 ? '−' + Math.abs(s[3]).toFixed(2) : s[3].toFixed(2));
+      document.getElementById('starDist').textContent = String(s[5]);
+      document.getElementById('starAlt').textContent = aa.alt >= 0 ? ('+' + Math.round(aa.alt) + '°') : t.belowHorizon;
+      document.getElementById('starDesc').textContent = state.lang === 'vi' ? s[14] : s[13];
+
+      const badge = document.getElementById('starRoyalBadge');
+      if (s[6]) {
+        badge.classList.remove('hidden');
+        badge.textContent = t.starRoyalBadge;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function updateHUD() {
+      const p = PRESETS[state.preset];
+      const dp = getActiveDateParams();
+      const dd = String(dp.day).padStart(2, '0');
+      const mm = String(dp.month).padStart(2, '0');
+      const tzSign = dp.tz >= 0 ? '+' : '';
+      const timeStr = formatTime(state.minutes);
+      document.getElementById('valTime').textContent = timeStr;
+      document.getElementById('hudEvent').textContent = state.lang === 'vi' ? p.vi : p.ru;
+      document.getElementById('hudMeta').textContent = dd + '.' + mm + '.' + dp.year + ' • ' + timeStr + ' UTC' + tzSign + dp.tz + ' • ' + (state.lang === 'vi' ? p.locVi : p.locRu);
+    }
+
+    function applyLanguage() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.getElementById('hdrTitle').textContent = t.hdrTitle;
+      document.getElementById('hdrSub').textContent = t.hdrSub;
+      document.getElementById('hudHint').textContent = t.hudHint;
+      document.getElementById('btnAutoSpin').textContent = t.btnAuto;
+      document.getElementById('btnReset').textContent = t.btnReset;
+      document.getElementById('lblTime').textContent = t.lblTime;
+      document.getElementById('lblStarKicker').textContent = t.lblStarKicker;
+      document.getElementById('lblMag').textContent = t.lblMag;
+      document.getElementById('lblDist').textContent = t.lblDist;
+      document.getElementById('lblAlt').textContent = t.lblAlt;
+      document.getElementById('lblLayers').textContent = t.lblLayers;
+      document.getElementById('optMilkyWay').textContent = t.optMilkyWay;
+      document.getElementById('optConst').textContent = t.optConst;
+      document.getElementById('optLabels').textContent = t.optLabels;
+      document.getElementById('optRoyal').textContent = t.optRoyal;
+      document.getElementById('optGrid').textContent = t.optGrid;
+      document.getElementById('lblMeaningTitle').textContent = t.lblMeaningTitle;
+      document.getElementById('lblMeaningText').innerHTML = t.lblMeaningText;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const key = btn.getAttribute('data-preset');
+        btn.textContent = t.presets[key];
+      });
+
+      const ruBtn = document.getElementById('btnLangRu');
+      const viBtn = document.getElementById('btnLangVi');
+      if (state.lang === 'ru') {
+        ruBtn.className = 'px-2.5 py-1 rounded-md bg-[#D4AF37] text-[#050914] transition';
+        viBtn.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition';
+      } else {
+        viBtn.className = 'px-2.5 py-1 rounded-md bg-[#D4AF37] text-[#050914] transition';
+        ruBtn.className = 'px-2.5 py-1 rounded-md text-slate-300 hover:text-white transition';
+      }
+      updateHUD();
+      render();
+    }
+
+    function selectPreset(presetKey) {
+      state.preset = presetKey;
+      const p = PRESETS[presetKey];
+      if (presetKey === 'now') {
+        const d = new Date();
+        const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes();
+        state.minutes = (utcMin + 7 * 60) % 1440;
+      } else {
+        state.minutes = p.minutes;
+      }
+      state.selectedStarId = p.defaultStar;
+      state.rotAz = presetKey === 'king' ? 0 : 185;
+      state.rotAlt = 42;
+      document.getElementById('timeSlider').value = String(state.minutes);
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const active = btn.getAttribute('data-preset') === presetKey;
+        btn.className = active
+          ? 'preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-[#D4AF37] bg-[#D4AF37]/15 text-[#FDE68A] transition'
+          : 'preset-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 bg-[#0B1328] text-slate-300 hover:border-[#D4AF37]/60 transition';
+      });
+      updateHUD();
+      render();
+    }
+
+    // Pointer drag & star click
+    let isDragging = false;
+    let dragMoved = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragMoved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      if (Math.hypot(dx, dy) > 3) dragMoved = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      state.rotAz = (state.rotAz - dx * (0.32 / state.zoom) + 360) % 360;
+      state.rotAlt = Math.max(5, Math.min(88, state.rotAlt + dy * (0.28 / state.zoom)));
+      render();
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      isDragging = false;
+      if (!dragMoved) {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let best = null;
+        let bestDist = 24;
+        for (let i = 0; i < state.projectedStars.length; i++) {
+          const item = state.projectedStars[i];
+          const d = Math.hypot(item.x - mx, item.y - my);
+          if (d < bestDist) {
+            bestDist = d;
+            best = item;
+          }
+        }
+        if (best) {
+          state.selectedStarId = best.star[0];
+          render();
+        }
+      }
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.75, Math.min(2.2, state.zoom + (e.deltaY < 0 ? 0.12 : -0.12)));
+      render();
+    }, { passive: false });
+
+    // Wire buttons & controls
+    document.getElementById('btnLangRu').addEventListener('click', () => { state.lang = 'ru'; applyLanguage(); });
+    document.getElementById('btnLangVi').addEventListener('click', () => { state.lang = 'vi'; applyLanguage(); });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => selectPreset(btn.getAttribute('data-preset')));
+    });
+
+    document.getElementById('timeSlider').addEventListener('input', (e) => {
+      state.minutes = Number(e.target.value);
+      updateHUD();
+      render();
+    });
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      state.zoom = Math.min(2.2, state.zoom + 0.18);
+      render();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      state.zoom = Math.max(0.75, state.zoom - 0.18);
+      render();
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      state.zoom = 1.0;
+      state.rotAz = state.preset === 'king' ? 0 : 185;
+      state.rotAlt = 42;
+      render();
+    });
+
+    let spinFrame = null;
+    function spinLoop() {
+      if (!state.autoSpin) return;
+      state.rotAz = (state.rotAz + 0.14) % 360;
+      render();
+      spinFrame = requestAnimationFrame(spinLoop);
+    }
+    document.getElementById('btnAutoSpin').addEventListener('click', () => {
+      state.autoSpin = !state.autoSpin;
+      const btn = document.getElementById('btnAutoSpin');
+      if (state.autoSpin) {
+        btn.classList.add('border-[#D4AF37]', 'text-[#FDE68A]');
+        if (spinFrame) cancelAnimationFrame(spinFrame);
+        spinLoop();
+      } else {
+        btn.classList.remove('border-[#D4AF37]', 'text-[#FDE68A]');
+        if (spinFrame) cancelAnimationFrame(spinFrame);
+      }
+    });
+
+    document.getElementById('chkMilkyWay').addEventListener('change', (e) => { state.showMilkyWay = e.target.checked; render(); });
+    document.getElementById('chkConst').addEventListener('change', (e) => { state.showConst = e.target.checked; render(); });
+    document.getElementById('chkLabels').addEventListener('change', (e) => { state.showLabels = e.target.checked; render(); });
+    document.getElementById('chkRoyal').addEventListener('change', (e) => { state.showRoyal = e.target.checked; render(); });
+    document.getElementById('chkGrid').addEventListener('change', (e) => { state.showGrid = e.target.checked; render(); });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      selectPreset('founding');
+      resizeCanvas();
+    });
+  </script>
+
+  <footer class="border-t border-slate-800/80 bg-[#03060E] py-6 mt-4">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-4 pt-4 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span id="legalCopyLine">© 2026 Королевство Тарвия · Михаил Гришанин. Все права на тексты, символику и дизайн защищены.</span>
+      <button id="openLegalModal" type="button" class="text-slate-400 hover:text-[#D4AF37] underline underline-offset-4 transition-colors">Официальные ресурсы и правовой статус</button>
+    </div>
+  </footer>
+
+  <!-- Official Resources & Legal Notice Modal -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="max-w-lg w-full rounded-2xl border border-[#D4AF37]/40 bg-[#0B1328] p-6 text-left shadow-2xl relative">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <h3 id="legalModalTitle" class="font-serif text-xl font-bold text-white">Официальные ресурсы и защита имени</h3>
+        <button id="legalModalClose" type="button" aria-label="Закрыть" class="text-slate-400 hover:text-white text-xl leading-none px-1">×</button>
+      </div>
+      <p id="legalModalBody" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Единственным официальным публичным ресурсом Суверенного Королевства Тарвия является портал <span class="text-[#D4AF37] font-mono">tarvium.github.io/Tarvia.github.io</span>. Все авторские права на тексты актов, символику, дизайн и материалы сайта принадлежат Михаилу Гришанину. Любые сторонние страницы, каналы и коммерческие предложения от имени Тарвии, не подтверждённые на этом сайте, не имеют отношения к Королевству.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button id="legalModalOk" type="button" class="px-4 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E2C04F] text-[#050914] text-xs font-semibold transition">Понятно</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var modal = document.getElementById('legalModal');
+      var openBtn = document.getElementById('openLegalModal');
+      var closeBtn = document.getElementById('legalModalClose');
+      var okBtn = document.getElementById('legalModalOk');
+      if (!modal || !openBtn) return;
+      function syncLegalLang() {
+        var vi = (document.documentElement.lang === 'vi');
+        var copyEl = document.getElementById('legalCopyLine');
+        var btnEl = document.getElementById('openLegalModal');
+        var titleEl = document.getElementById('legalModalTitle');
+        var bodyEl = document.getElementById('legalModalBody');
+        if (copyEl) copyEl.textContent = vi
+          ? '© 2026 Vương quốc Tarvia · Mikhail Grishanin. Bảo lưu mọi quyền đối với văn bản, biểu trưng và thiết kế.'
+          : '© 2026 Королевство Тарвия · Михаил Гришанин. Все права на тексты, символику и дизайн защищены.';
+        if (btnEl) btnEl.textContent = vi
+          ? 'Kênh chính thức & Pháp lý'
+          : 'Официальные ресурсы и правовой статус';
+        if (titleEl) titleEl.textContent = vi
+          ? 'Kênh chính thức & Bảo vệ danh nghĩa'
+          : 'Официальные ресурсы и защита имени';
+        if (bodyEl) bodyEl.innerHTML = vi
+          ? 'Trang web công khai chính thức duy nhất của Vương quốc Tarvia là <span class="text-[#D4AF37] font-mono">tarvium.github.io/Tarvia.github.io</span>. Mọi quyền tác giả đối với văn bản, biểu trưng, thiết kế và tài liệu trên trang thuộc về Mikhail Grishanin. Mọi trang, kênh hoặc hoạt động thương mại bên ngoài mang danh nghĩa Tarvia mà không được xác nhận tại đây đều không thuộc Vương quốc.'
+          : 'Единственным официальным публичным ресурсом Суверенного Королевства Тарвия является портал <span class="text-[#D4AF37] font-mono">tarvium.github.io/Tarvia.github.io</span>. Все авторские права на тексты актов, символику, дизайн и материалы сайта принадлежат Михаилу Гришанину. Любые сторонние страницы, каналы и коммерческие предложения от имени Тарвии, не подтверждённые на этом сайте, не имеют отношения к Королевству.';
+        if (okBtn) okBtn.textContent = vi ? 'Đã hiểu' : 'Понятно';
+      }
+      openBtn.addEventListener('click', function(){ syncLegalLang(); modal.classList.remove('hidden'); });
+      closeBtn.addEventListener('click', function(){ modal.classList.add('hidden'); });
+      okBtn.addEventListener('click', function(){ modal.classList.add('hidden'); });
+      modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.add('hidden'); });
+      new MutationObserver(syncLegalLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      window.addEventListener('load', syncLegalLang);
+    })();
+  </script>
+</body>
+</html>
